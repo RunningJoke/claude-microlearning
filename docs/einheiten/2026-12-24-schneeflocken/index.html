@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Warum Schneeflocken sechs Arme haben</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/schriften.css">
+<style>
+/* Tokens aus dem Designsystem Spieltisch */
+:root,[data-theme="light"]{color-scheme:light;--bg:#eef1f4;--surface:#ffffff;--ink:#15202a;--muted:#586572;--line:#d9e0e7;--chip:#e4e9ee;--accent:#f2b422;--accent-ink:#15202a;--focus:#2b6fd6;--stage:#0d1318;--c-quick:#2a9d8f;--c-coop:#3f74cf;--c-conflict:#b8392f;--on-glass:#ffffff;--on-glass-muted:rgba(255,255,255,.78);--glass:rgba(16,22,28,.40);--glass-line:rgba(255,255,255,.22);--d-base:#090c0f;--d-fill:rgba(255,255,255,.07);--d-line:rgba(255,255,255,.13);--d-text:rgba(255,255,255,.92);--d-soft:rgba(255,255,255,.70);--shadow-glass:0 12px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e151b;--surface:#17212a;--ink:#e7edf2;--muted:#9babb8;--line:#273440;--chip:#22303b;--focus:#7fb0ff}}
+[data-theme="dark"]{color-scheme:dark;--bg:#0e151b;--surface:#17212a;--ink:#e7edf2;--muted:#9babb8;--line:#273440;--chip:#22303b;--focus:#7fb0ff}
+:root{--space-1:6px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:40px;--radius-md:12px;--radius-lg:16px;--radius-xl:22px;--radius-pill:999px;--font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--font-body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--cat:var(--c-coop)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+section,header,footer{padding:clamp(40px,7vw,72px) max(16px,env(safe-area-inset-left))}
+.in{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-4)}
+h1,h2,h3,p,dl,dd,ul,ol,figure,fieldset{margin:0;padding:0}
+h1{font:800 clamp(36px,8.5vw,64px)/1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+h1 mark{background:linear-gradient(transparent 70%,var(--accent) 70%,var(--accent) 94%,transparent 94%);color:inherit}
+h2{font:800 clamp(28px,6vw,44px)/1.05 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+h3{font:800 20px/1.2 var(--font-display)}
+p{max-width:62ch}.lead{font-size:clamp(18px,4.4vw,21px);line-height:1.55}
+.eyebrow{font:600 12px/1.3 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:var(--space-2)}
+.eyebrow svg{width:18px;height:18px;fill:var(--accent);flex:none}
+.eyebrow i{width:10px;height:10px;border-radius:50%;background:var(--cat);flex:none}
+.dark{background:color-mix(in srgb,var(--c-coop) 30%,var(--d-base));color:var(--d-text)}
+.dark .eyebrow{color:var(--d-soft)}.dark .eyebrow i{box-shadow:0 0 0 2px var(--d-line)}
+header .in{max-width:1080px;display:grid;gap:var(--space-5);align-items:center}
+header .tx{display:flex;flex-direction:column;gap:var(--space-4)}
+@media(min-width:760px){header .in{grid-template-columns:1.1fr 1fr}}
+header canvas{width:min(100%,460px);justify-self:center}
+canvas{display:block;aspect-ratio:1;max-width:100%}
+.facts{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none}
+.st-fact{display:inline-flex;font:500 13.5px/1.2 var(--font-body);padding:9px 13px;border-radius:var(--radius-pill);background:var(--d-fill);border:1px solid var(--d-line);color:var(--d-text)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.terms{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.st-mech{padding:14px var(--space-4);border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.st-mech dt{font-weight:700}.st-mech dd{margin-top:var(--space-1);color:var(--muted);font-size:14.5px;line-height:1.5}
+.dark .st-mech{background:var(--d-fill);border-color:var(--d-line)}.dark .st-mech dd{color:var(--d-soft)}
+.st-btn{font:600 14px/1.15 var(--font-body);min-height:44px;padding:0 var(--space-4);border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-md);background:var(--chip);color:var(--ink)}
+.st-btn.primary{background:var(--accent);color:var(--accent-ink)}.st-btn:disabled{opacity:.5;cursor:default}
+.dark .st-btn:not(.primary){background:var(--d-fill);color:var(--on-glass);border:1px solid var(--d-line)}
+.st-btn[aria-pressed=true]{background:var(--cat)!important;color:#fff}
+.dark .st-btn[aria-pressed=true]{background:#fff!important;color:var(--d-base)!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
+.cap{font-size:13.5px;line-height:1.45;color:var(--muted)}.dark .cap{color:var(--d-soft)}
+.stage{position:relative;background:var(--stage);border-radius:var(--radius-xl);padding:var(--space-3);overflow:hidden}
+.stage canvas{width:min(100%,520px);margin:auto}
+.strip{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--d-fill)}
+.strip b{height:100%}.strip .p{background:#6f9fea}.strip .a{background:#f2f7ff}
+.lab{display:flex;justify-content:space-between;gap:12px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-2)}.gal div{border-radius:var(--radius-md);background:var(--stage);padding:4px}
+.gal .strip{height:7px}.gal:empty{display:none}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:500}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none}
+input[type=range]{width:100%;height:44px;accent-color:var(--cat);margin:0;cursor:pointer}
+.big{font:800 clamp(28px,8vw,44px)/1.05 var(--font-display);letter-spacing:-.015em;overflow-wrap:anywhere}
+svg.fig{width:100%;height:auto;display:block}
+.two{display:grid;gap:var(--space-4);align-items:center}@media(min-width:560px){.two{grid-template-columns:220px 1fr}}
+#shape{background:var(--stage);border-radius:var(--radius-lg)}
+.zones{display:flex;height:34px;border-radius:10px;overflow:hidden;font:600 13px/34px var(--font-body);text-align:center;color:#fff}
+.zones span:nth-child(odd){background:var(--c-coop)}.zones span:nth-child(even){background:#3f5c6e}
+fieldset{border:0}legend{font-weight:700;padding:0;margin-bottom:var(--space-3)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:var(--space-2);cursor:pointer}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--cat);flex:none}
+.opt.ok{border:2px solid var(--c-quick)}.opt.no{border:2px solid var(--c-conflict)}
+.ex{border-top:1px solid var(--line);padding-top:var(--space-3)}
+.take{background:var(--accent);color:var(--accent-ink)}.take .eyebrow{color:inherit}
+.take p.t{font:800 clamp(24px,5.6vw,36px)/1.15 var(--font-display);text-wrap:balance;max-width:26ch}
+footer .cap{font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="dark"><div class="in">
+<div class="tx">
+<p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 0-3.7 5.5C5 8.500 2 10.300 2 12.500 2 14 4 14.500 7 14.300L4 21c-.3.700.1 1 .8 1h5l2.200-4 2.200 4h5c.7 0 1.100-.3.800-1l-3-6.700c3 .2 5-.3 5-1.800 0-2.200-3-4-6.300-5A4 4 0 0 0 12 2z"/></svg>Physik · 24. Dezember</p>
+<h1>Warum hat jede Schneeflocke <mark>sechs</mark> Arme?</h1>
+<p class="lead">Und woher weiß der linke Arm, wie der rechte aussieht? Heute züchtest du deine eigene Flocke und liest an ihr ab, durch welches Wetter sie gefallen ist.</p>
+<ul class="facts"><li class="st-fact">etwa 18 Minuten</li><li class="st-fact">3 Experimente</li><li class="st-fact">5 Fragen</li></ul>
+</div>
+<canvas id="hero" width="440" height="440" role="img" aria-label="Eine sechsarmige Schneeflocke wächst aus der Mitte heraus"></canvas>
+</div></header>
+
+<section><div class="in">
+<p class="eyebrow"><i></i>Die Frage</p>
+<h2>Ein Geschenk aus Nichts</h2>
+<p>Prag, ein Winter um 1610. Johannes Kepler, kaiserlicher Mathematiker mit chronisch ausstehendem Gehalt, geht über die Brücke und ärgert sich: Er hat kein Neujahrsgeschenk für seinen Freund und Gönner Wacker von Wackenfels. Da landen Schneeflocken auf seinem Mantel, und alle haben sechs Ecken.</p>
+<p>Kepler macht daraus sein Geschenk: ein kleines, witziges Buch, gedruckt 1611, das nur eine Frage stellt. Warum immer sechs? Warum nicht fünf oder sieben?</p>
+<p>Er stapelt in Gedanken Kugeln, denn dicht gepackte Kugeln ordnen sich von selbst zu Sechsecken. Damit ahnt er, dass die äußere Form aus der Anordnung winziger Bausteine kommen könnte. Beweisen kann er es nicht, und am Ende lässt er die Frage offen. Erst rund 300 Jahre später machten Röntgenstrahlen den inneren Bau von Eis sichtbar.</p>
+</div></section>
+
+<section style="background:var(--surface)"><div class="in">
+<p class="eyebrow"><i></i>Kernidee 1</p>
+<h2>Die Sechs steckt im Wassermolekül</h2>
+<p>Ein Wassermolekül ist gewinkelt: ein Sauerstoffatom, zwei Wasserstoffatome. Im Eis hält sich jedes Molekül an genau vier Nachbarn fest. Die günstigste Anordnung dafür ist ein Gitter aus lauter Sechserringen.</p>
+<figure class="card"><svg class="fig" id="lat" viewBox="0 0 400 300" role="img" aria-label="Eisgitter von oben: Sauerstoffatome bilden Sechserringe, der ganze Ausschnitt hat wieder die Form eines Sechsecks"></svg>
+<figcaption class="cap">Eis von oben, vereinfacht. Jeder Punkt ist ein Sauerstoffatom, jeder Strich eine Bindung. In Wirklichkeit sind die Ringe leicht gewellt; die vierte Bindung zeigt nach oben oder unten.</figcaption></figure>
+<p>Wie wird aus einem Ring von weniger als einem Millionstel Millimeter eine sichtbare Flocke mit sechs Ecken? Durch eine einfache Regel: <strong>An rauen Stellen bleiben neue Moleküle leichter hängen als an glatten.</strong> Dort finden sie mehr Bindungspartner. Raue Stellen füllen sich also schnell auf, glatte Flächen wachsen langsam. Übrig bleiben am Ende genau die langsamen, glatten Flächen. Beim Eis sind das sechs Seiten plus Deckel und Boden.</p>
+<dl class="terms"><div class="st-mech"><dt>Schneekristall</dt><dd>Ein einziger Eiskristall. Eine Schneeflocke kann einer sein oder ein Knäuel aus vielen.</dd></div>
+<div class="st-mech"><dt>Facette</dt><dd>Eine glatte Kristallfläche. Sie bleibt übrig, weil sie am langsamsten wächst.</dd></div></dl>
+<p>Jeder Schneekristall beginnt deshalb als winziges sechseckiges Prisma, geformt wie ein Stück Bleistift. Er wächst direkt aus Wasserdampf. Gefrorene Regentropfen sind etwas anderes, nämlich Eiskörner.</p>
+</div></section>
+
+<section><div class="in">
+<p class="eyebrow"><i></i>Kernidee 2</p>
+<h2>Warum aus Ecken Arme werden</h2>
+<p>Ein Sechseck ist noch kein Stern. Dafür braucht es einen zweiten Effekt. Der Kristall verbraucht den Wasserdampf um sich herum, Nachschub muss durch die Luft heranwandern. Die sechs Ecken ragen am weitesten in die noch feuchte Luft hinein. Sie bekommen zuerst etwas ab.</p>
+<p>Also wachsen die Ecken ein wenig schneller. Dadurch ragen sie noch weiter hinaus und bekommen noch mehr ab. Ein kleiner Vorsprung verstärkt sich selbst, und aus sechs Ecken werden sechs Arme. An den Armen passiert dasselbe im Kleinen: Seitenäste.</p>
+<dl class="terms"><div class="st-mech"><dt>Glätten</dt><dd>Gewinnt, wenn der Kristall klein ist oder langsam wächst, also bei wenig Feuchte. Ergebnis: glatte Platten.</dd></div>
+<div class="st-mech"><dt>Verzweigen</dt><dd>Gewinnt, wenn der Kristall größer ist und schnell wächst, also bei viel Feuchte. Ergebnis: Arme und Äste.</dd></div></dl>
+<p>Eine Schneeflocke ist das Protokoll dieses Tauziehens. Gleich bestimmst du, wer wann gewinnt.</p>
+</div></section>
+
+<section class="dark" id="lab"><div class="in">
+<p class="eyebrow"><i></i>Experiment 1</p>
+<h2>Züchte deine Flocke</h2>
+<p>Starte und wechsle während des Wachsens mehrmals das Wetter. Achte darauf, was an allen sechs Armen gleichzeitig passiert.</p>
+<div class="stage"><canvas id="sim" width="440" height="440" role="img" aria-label="Simulation deiner wachsenden Schneeflocke"></canvas></div>
+<div class="seg" role="group" aria-label="Wetter"><button class="st-btn" id="wP" aria-pressed="false">Trockener: Flächen</button><button class="st-btn" id="wA" aria-pressed="true">Feuchter: Äste</button></div>
+<div class="row"><button class="st-btn primary" id="go">Wachsen lassen</button><button class="st-btn" id="neu">Neue Flocke</button><button class="st-btn" id="zuf">Zufälliger Flug</button></div>
+<label class="ck" for="turb"><input type="checkbox" id="turb">Jeder Arm bekommt sein eigenes Wetter</label>
+<div><div class="strip" id="strip"></div><div class="lab cap"><span>Mitte (früh)</span><span id="stat" aria-live="polite">bereit</span><span>Spitze (spät)</span></div></div>
+<p class="cap">Der Streifen ist das Wetterprotokoll deiner Flocke: Blau steht für Flächen, Weiß für Äste. Vergleiche ihn von links nach rechts mit einem Arm von innen nach außen.</p>
+<div class="gal" id="gal" aria-label="Deine letzten Flocken"></div>
+<p class="cap">Das Modell stammt vom Mathematiker Clifford Reiter: ein Wabengitter, in dem jede Zelle nur ihre sechs Nachbarn kennt. Es zeigt das Prinzip in zwei Dimensionen. Die Zuordnung der beiden Knöpfe zu „trockener“ und „feuchter“ ist eine Vereinfachung.</p>
+</div></section>
+
+<section><div class="in">
+<p class="eyebrow"><i></i>Auflösung</p>
+<h2>Die Arme sprechen sich nicht ab</h2>
+<p>Im Programm gibt es keine Regel, die einem Arm sagt, was die anderen tun. Trotzdem sehen alle sechs gleich aus. Der Grund ist schlicht: Ein Kristall ist nur wenige Millimeter groß. Wenn er durch die Wolke treibt, geraten alle sechs Arme im selben Moment in dieselbe Luft. <strong>Gleiche Regeln und gleiche Geschichte ergeben gleiche Form.</strong></p>
+<p>Setz im Experiment das Häkchen bei „eigenes Wetter“ und lass noch eine Flocke wachsen. Die Symmetrie zerfällt sofort, obwohl das Gitter dasselbe bleibt. Die Zahl Sechs kommt vom Gitter, die Ähnlichkeit der Arme von der gemeinsamen Reise.</p>
+<div class="card"><h3>Ein ehrlicher Einschub</h3><p>Perfekte Flocken sind die Ausnahme. Der Physiker Kenneth Libbrecht, der seit Jahrzehnten Schneekristalle züchtet, betont, dass die große Mehrheit unregelmäßig ist. Fotografiert werden eben die schönen.</p></div>
+</div></section>
+
+<section style="background:var(--surface)"><div class="in">
+<p class="eyebrow"><i></i>Vertiefung · Experiment 2</p>
+<h2>Briefe vom Himmel</h2>
+<p>Am 12. März 1936 gelang dem japanischen Physiker Ukichiro Nakaya in Hokkaido der erste künstliche Schneekristall. Ihm fehlte lange ein Faden, an dem nur ein einzelner Kristall wächst. Die Lösung hing im Kältelabor: An einer Jacke aus Kaninchenfell fiel jemandem ein Eiskristall an der Spitze eines Haars auf.</p>
+<p>Nun konnte er Temperatur und Feuchte gezielt einstellen und fand etwas Merkwürdiges. Probier es aus, bevor du weiterliest: Schieb die Temperatur langsam von 0 bis −35 Grad.</p>
+<div class="card">
+<div class="two"><svg class="fig" id="shape" viewBox="0 0 220 220" role="img" aria-labelledby="sn"></svg>
+<div><p class="big" id="tv">−2 °C</p><h3 id="sn"></h3><p id="sd" style="margin-top:6px"></p></div></div>
+<div><label for="temp" class="cap">Temperatur in der Wolke</label><input type="range" id="temp" min="0" max="35" value="2">
+<div class="zones" aria-hidden="true"><span style="width:11.500%"></span><span style="width:17%">Säulen</span><span style="width:34.500%">Platten</span><span style="width:37%">gemischt</span></div>
+<div class="lab cap"><span>0 °C</span><span>−35 °C</span></div></div>
+<div class="seg" role="group" aria-label="Feuchte"><button class="st-btn" id="h0" aria-pressed="false">Wenig Feuchte</button><button class="st-btn" id="h1" aria-pressed="true">Viel Feuchte</button></div>
+<p class="cap">Die Grenzen sind in der Natur fließend, die Zeichnungen schematisch.</p>
+</div>
+<p>Die Form springt hin und her: Platten knapp unter null, Säulen und Nadeln um −5 Grad, wieder Platten und die großen Sterne um −15 Grad, in großer Kälte vermehrt Säulen. Als Faustregel gilt: Die Temperatur entscheidet über flach oder lang, die Feuchte über schlicht oder verzweigt.</p>
+<p>Wer eine Flocke lesen kann, kennt also ihren Weg. Eine Säule mit einer Platte an jedem Ende war zuerst in Luft um −5 Grad und danach in kälterer um −15 Grad. Nakaya nannte Schneeflocken deshalb Briefe, die der Himmel schickt.</p>
+<div class="card"><h3>Was noch offen ist</h3><p>Dass die Form so springt, ist gut vermessen. Warum genau, wird bis heute erforscht. Viel spricht dafür, dass sich die oberste Molekülschicht des Eises mit der Temperatur verändert und die Flächen dadurch unterschiedlich schnell wachsen. Libbrecht hat dazu ein Modell vorgelegt, abgeschlossen ist die Debatte nicht.</p></div>
+</div></section>
+
+<section><div class="in">
+<p class="eyebrow"><i></i>Experiment 3</p>
+<h2>Sind wirklich alle verschieden?</h2>
+<p>Es kommt darauf an, wie genau du hinsiehst. Kleine, schlichte Sechsecke können unter dem Mikroskop völlig gleich aussehen. Bei großen Sternen ist das praktisch ausgeschlossen, und das zeigt ein Bücherregal: Drei Bücher kannst du in 6 Reihenfolgen aufstellen. Und wenn es mehr werden?</p>
+<div class="card"><label for="bk" class="cap">Anzahl der Bücher: <strong id="bn">3</strong></label><input type="range" id="bk" min="1" max="100" value="3">
+<p class="big" id="bf">6</p><p id="bt"></p></div>
+<p>Ein verzweigter Kristall hat leicht hundert unterscheidbare Merkmale: hier ein Ast, dort eine Kante. Die Zahl möglicher Flocken übersteigt damit jede Menge Schnee, die je gefallen ist.</p>
+<p>Auf der Ebene der Moleküle ist es noch klarer. Ein kleiner Kristall enthält etwa eine Trillion Wassermoleküle, eine 1 mit 18 Nullen. Rund jedes fünfhundertste trägt ein schwereres Sauerstoffatom, und diese Sonderlinge sitzen zufällig verteilt. Zweimal dasselbe Muster wird es nicht geben.</p>
+<p>Fast gleich geht aber: Libbrecht lässt im Labor zwei Kristalle dicht nebeneinander unter denselben Bedingungen wachsen. Er vergleicht sie mit eineiigen Zwillingen, sehr ähnlich, aber nicht identisch. Das stützt zugleich die Erklärung oben: gleiche Geschichte, gleiche Form.</p>
+</div></section>
+
+<section style="background:var(--surface)" id="quiz"><div class="in">
+<p class="eyebrow"><i></i>Verständnisfragen</p>
+<h2>Sitzt es?</h2>
+<div id="qs" class="in" style="width:100%"></div>
+<p id="score" class="lead" aria-live="polite"></p>
+</div></section>
+
+<section class="take"><div class="in">
+<p class="eyebrow">Zum Mitnehmen</p>
+<p class="t">Das Gitter gibt die Sechs vor, die Reise durch die Wolke schreibt den Rest.</p>
+<p>Kleine Aufgabe für heute: Zähl die Zacken am Weihnachtsschmuck. Sterne mit acht Armen kommen als Schneekristall nicht vor. Zwölf dagegen schon, wenn zwei Kristalle verdreht zusammenwachsen.</p>
+</div></section>
+
+<footer><div class="in">
+<h3>Mehr davon</h3>
+<p><a href="../../" style="color:inherit">Zur Übersicht aller Lerneinheiten</a></p>
+<p class="cap">Quellen: K. Libbrecht, Caltech (SnowCrystals.com; arXiv 1910.06389, 1211.5555, 1910.09067) · P. Ball, Nature 480, 455 (2011), zu Kepler · Universitätsbibliothek Regensburg, zu Kepler · Journal of Glaciology, zur Röntgenstruktur von Eis (Dennison und Bragg, 1921) · Hist. Geo Space Sci., Preprint 2026, und Universität Hokkaido, zu Nakaya · C. Reiter, A Local Cellular Model for Snow Crystal Growth; J. Li und L. Schaposnik, arXiv 1505.02042</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Wachstumsmodell nach Reiter auf einem Wabengitter */
+const R=84,N=2*R+3,at=(q,r)=>(r+R+1)*N+q+R+1,D=[1,-1,N,-N,N-1,1-N],W=440;
+const ARMS=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+const cells=[],sector=new Uint8Array(N*N);
+for(let r=-R;r<=R;r++)for(let q=-R;q<=R;q++)if(Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))<R){
+  cells.push(at(q,r));
+  sector[at(q,r)]=((Math.round(Math.atan2(r*.866,q+r/2)/(Math.PI/3))%6)+6)%6}
+const map=new Int32Array(W*W).fill(-1);
+for(let y=0;y<W;y++)for(let x=0;x<W;x++){
+  const k=2*R*.87/W,X=(y-W/2)*k,Y=(x-W/2)*k,r=Y/.8660254,q=X-r/2;
+  let a=Math.round(q),b=Math.round(r),c=Math.round(-q-r);
+  const da=Math.abs(a-q),db=Math.abs(b-r),dc=Math.abs(c+q+r);
+  if(da>db&&da>dc)a=-b-c;else if(db>dc)b=-a-c;
+  if(Math.max(Math.abs(a),Math.abs(b),Math.abs(a+b))<R)map[y*W+x]=at(a,b)}
+const G={p:.035,a:.0003},END=Math.floor(R*.82);
+class Flake{
+  constructor(cv){this.cv=cv;this.cx=cv.getContext('2d');this.img=this.cx.createImageData(W,W);this.reset()}
+  reset(){this.s=new Float32Array(N*N).fill(.36);this.u=new Float32Array(N*N).fill(.36);this.rec=new Uint8Array(N*N);this.tone=new Float32Array(N*N);
+    this.s[at(0,0)]=1;this.tone[at(0,0)]=1;this.t=0;this.ext=0;this.done=false;this.log=[];this.own=null;this.draw()}
+  step(w){const {s,u,rec,tone}=this;
+    if(this.own&&this.t%90===0)this.own=this.own.map(()=>Math.random()<.5?'p':'a');
+    for(const i of cells){let f=s[i]>=1;if(!f)for(const d of D)if(s[i+d]>=1){f=true;break}rec[i]=f?1:0;u[i]=f?0:s[i]}
+    const g=this.own?this.own.map(k=>G[k]):null,ring=.86+.14*Math.sin(this.t/17);
+    for(const i of cells){let v=u[i]+.5*((u[i+1]+u[i-1]+u[i+N]+u[i-N]+u[i+N-1]+u[i+1-N])/6-u[i]);
+      if(rec[i]){const k=g?this.own[sector[i]]:w;v+=s[i]+G[k];if(v>=1&&s[i]<1)tone[i]=(k==='p'?.68:1)*ring}
+      s[i]=v}
+    this.t++;
+    for(const [a,b] of ARMS)while(this.ext<END&&s[at(a*(this.ext+1),b*(this.ext+1))]>=1){this.ext++;this.log.push(this.own?'x':w)}
+    if(this.ext>=END)this.done=true}
+  draw(){const d=this.img.data;for(let p=0,j=0;p<map.length;p++,j+=4){const i=map[p];if(i>=0&&this.s[i]>=1){const l=this.tone[i];d[j]=70+178*l*l;d[j+1]=118+132*l*l;d[j+2]=190+65*l;d[j+3]=255}else d[j+3]=0}
+    this.cx.putImageData(this.img,0,0)}
+}
+const PLAN=x=>x<.22?'p':x<.48?'a':x<.6?'p':'a';
+const work=(f,w,ms)=>{const t=performance.now();while(!f.done&&performance.now()-t<ms)f.step(w())};
+/* Titelbild */
+const hero=new Flake($('hero'));
+const hw=()=>PLAN(hero.ext/END);
+const heroLoop=()=>{work(hero,hw,calm?4000:7);hero.draw();if(!hero.done)requestAnimationFrame(heroLoop)};heroLoop();
+/* Experiment 1 */
+const sim=new Flake($('sim'));let wx='a',run=false,plan=null,saved=false;
+const bars=log=>{const o=[];for(const k of log){const l=o[o.length-1];if(l&&l[0]===k)l[1]++;else o.push([k,1])}
+  return o.map(([k,n])=>`<b class="${k}" style="width:${n/END*100}%${k==='x'?';background:repeating-linear-gradient(90deg,#6f9fea 0 5px,#f2f7ff 5px 10px)':''}"></b>`).join('')};
+const setW=k=>{wx=k;$('wP').setAttribute('aria-pressed',k==='p');$('wA').setAttribute('aria-pressed',k==='a')};
+const ui=()=>{$('go').textContent=run?'Pause':sim.done?'Noch eine':sim.t?'Weiter':'Wachsen lassen';$('stat').textContent=sim.done?'fertig':run?'wächst':sim.t?'Pause':'bereit';$('strip').innerHTML=bars(sim.log)};
+const keep=()=>{if(saved||!sim.done)return;saved=true;const d=document.createElement('div'),c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(sim.cv,0,0,160,160);const s=document.createElement('div');s.className='strip';s.style.padding=0;s.innerHTML=bars(sim.log);d.append(c,s);$('gal').prepend(d);while($('gal').children.length>4)$('gal').lastChild.remove()};
+const loop=()=>{if(!run)return;const n=sim.own?5:4;const t=performance.now();for(let i=0;i<n&&!sim.done&&performance.now()-t<12;i++){if(plan){const k=plan[Math.min(plan.length-1,Math.floor(sim.ext/END*plan.length))];if(k!==wx)setW(k)}sim.step(wx)}
+  sim.draw();if(sim.done){run=false;keep()}ui();if(run)requestAnimationFrame(loop)};
+const fresh=()=>{sim.reset();saved=false;run=false;plan=null;if($('turb').checked)sim.own=Array(6).fill('a');ui()};
+const start=()=>{if(!run){run=true;ui();requestAnimationFrame(loop)}};
+$('wP').onclick=()=>{plan=null;setW('p')};$('wA').onclick=()=>{plan=null;setW('a')};
+$('go').onclick=()=>{if(run){run=false;ui()}else{if(sim.done)fresh();start()}};
+$('neu').onclick=fresh;
+$('zuf').onclick=()=>{fresh();plan=Array.from({length:7},()=>Math.random()<.5?'p':'a');start()};
+$('turb').onchange=()=>{fresh();start()};
+ui();
+/* Eisgitter */
+{const a=30,h=a*Math.sqrt(3)/2,pts=new Map(),ln=new Map();
+ for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++)if(Math.abs(q+r)<=2){const cx=200+2*h*(q+r/2),cy=150+1.5*a*r*.92,p=[];
+  for(let k=0;k<6;k++){const t=Math.PI/3*k+Math.PI/6;p.push([(cx+a*Math.cos(t)).toFixed(1),(cy+a*.92*Math.sin(t)).toFixed(1)])}
+  const n=v=>Math.round(v[0])+','+Math.round(v[1]);
+  p.forEach((v,k)=>{pts.set(n(v),[v,Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))===0||pts.get(n(v))?.[1]]);const w=p[(k+1)%6];ln.set([n(v),n(w)].sort().join('|'),[v,w])})}
+ const hx=(rad)=>Array.from({length:6},(_,k)=>{const t=Math.PI/3*k;return (200+rad*Math.cos(t)).toFixed(1)+','+(150+rad*.92*Math.sin(t)).toFixed(1)}).join(' ');
+ $('lat').innerHTML=`<polygon points="${hx(158)}" fill="var(--c-coop)" opacity=".13"/>`+[...ln.values()].map(([v,w])=>`<line x1="${v[0]}" y1="${v[1]}" x2="${w[0]}" y2="${w[1]}" stroke="var(--c-coop)" stroke-width="3"/>`).join('')+[...pts.values()].map(([v,c])=>`<circle cx="${v[0]}" cy="${v[1]}" r="6.5" fill="${c?'var(--accent)':'var(--surface)'}" stroke="var(--c-coop)" stroke-width="2.500"/>`).join('')}
+/* Experiment 2: Formen */
+const ice='#dcebff',mid='#8fb6f2',deep='#3f74cf';
+const hex=(r,x=110,y=110,o=0)=>Array.from({length:6},(_,k)=>{const t=Math.PI/3*k+o+Math.PI/6;return (x+r*Math.cos(t)).toFixed(1)+','+(y+r*Math.sin(t)).toFixed(1)}).join(' ');
+const six=g=>[0,60,120,180,240,300].map(d=>`<g transform="rotate(${d} 110 110)">${g}</g>`).join('');
+const line=(x1,y1,x2,y2,w=5)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ice}" stroke-width="${w}" stroke-linecap="round"/>`;
+const col=(x,y,w,h,hollow)=>{const e=w*.16;return `<path d="M${x-w/2} ${y-h/2}l${w/4} ${-e}h${w/2}l${w/4} ${e}v${h}l${-w/4} ${e}h${-w/2}l${-w/4} ${-e}z" fill="${mid}"/><path d="M${x-w/4} ${y-h/2+e}h${w/2}v${h}h${-w/2}z" fill="${ice}"/><path d="M${x-w/2} ${y-h/2}l${w/4} ${-e}h${w/2}l${w/4} ${e}l${-w/4} ${e}h${-w/2}z" fill="#fff"/>`+(hollow?`<path d="M${x-w*.2} ${y-h/2}h${w*.4}L${x} ${y-h*.08}zM${x-w*.2} ${y+h/2}h${w*.4}L${x} ${y+h*.08}z" fill="${deep}" opacity=".75"/>`:'')};
+const plate=(r,x,y)=>`<polygon points="${hex(r,x,y)}" fill="${mid}"/><polygon points="${hex(r*.8,x,y)}" fill="${ice}"/><polygon points="${hex(r*.35,x,y)}" fill="${mid}"/>`;
+const F={
+ plate:['Schlichte Platte','Ein flaches Sechseck, von oben gesehen.',plate(62,110,110)],
+ star0:['Platten und einfache Sterne','Knapp unter null, bei viel Feuchte: Arme beginnen aus den Ecken zu wachsen.',six(line(110,110,110,44,13)+line(110,66,96,54,7)+line(110,66,124,54,7))+plate(30,110,110)],
+ col:['Gedrungene Säule','Der Kristall wächst in die Länge. Wie ein Stück Bleistift, von der Seite gesehen.',col(110,110,66,96)],
+ needle:['Nadeln','Lang und dünn. Auf dem Ärmel sehen sie aus wie kurze weiße Haare.',col(72,110,15,150)+col(110,108,15,172)+col(148,112,15,136)],
+ hollow:['Hohle Säule','Die Kanten wachsen schneller als die Mitte der Endflächen. So entstehen Hohlräume.',col(110,110,66,130,true)],
+ sector:['Platte mit Sektoren','Breite, flache Arme mit Graten in der Mitte.',six(`<path d="M110 110L88 62L98 32H122L132 62Z" fill="${mid}"/><path d="M110 110L97 62L103 40H117L123 62Z" fill="${ice}"/>`)+plate(22,110,110)],
+ dend:['Der große Stern','Um −15 Grad wachsen bei viel Feuchte die bekannten, stark verzweigten Sterne. Sie sind meist die größten Kristalle.',six(line(110,110,110,16)+[[40,14],[56,20],[72,16]].map(([y,l])=>line(110,y,110-l,y-l*.577,4)+line(110,y,110+l,y-l*.577,4)).join(''))+plate(13,110,110)],
+ mix:['Platten und Säulen gemischt','In großer Kälte entstehen kleine Kristalle beider Arten, oft unregelmäßig verwachsen. Ab etwa −30 Grad überwiegen die Säulen.',col(72,112,34,88)+plate(40,150,110)],
+ cold:['Vor allem Säulen','Unter −30 Grad überwiegen Säulen, daneben gibt es Platten und unregelmäßige Formen.',col(78,104,36,108)+col(140,118,36,84,true)]};
+let hum=1;
+const shape=()=>{const t=+$('temp').value,k=t<4?(hum?'star0':'plate'):t<10?(hum?(t<7?'needle':'hollow'):'col'):t<22?(hum?(t>=13&&t<=17?'dend':'sector'):'plate'):t<30?'mix':'cold';
+ $('tv').textContent=(t?'−':'')+t+' °C';$('sn').textContent=F[k][0];$('sd').textContent=F[k][1];$('shape').innerHTML=F[k][2];
+ $('h0').setAttribute('aria-pressed',!hum);$('h1').setAttribute('aria-pressed',!!hum)};
+$('temp').oninput=shape;$('h0').onclick=()=>{hum=0;shape()};$('h1').onclick=()=>{hum=1;shape()};shape();
+/* Experiment 3 */
+const sup=n=>String(n).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const books=()=>{const n=+$('bk').value;let f=1n;for(let i=2n;i<=BigInt(n);i++)f*=i;const s=f.toString();$('bn').textContent=n;
+ $('bf').textContent=s.length<=13?f.toLocaleString('de-DE'):`≈ ${Math.round(+s.slice(0,3)/10)/10}`.replace('.',',')+` · 10${sup(s.length-1)}`;
+ $('bt').textContent=n<10?'Reihenfolgen. Das ließe sich noch durchprobieren.':n<25?'Reihenfolgen. Zieh weiter.':n<60?'Reihenfolgen. Schon ab 25 Büchern sind es mehr, als auf der Erde pro Jahr Schneekristalle fallen, grob geschätzt 10²⁴.':'Reihenfolgen. Zum Vergleich: Das sichtbare Universum enthält geschätzt um 10⁸⁰ Atome.'};
+$('bk').oninput=books;books();
+/* Quiz */
+const Q=[
+["Warum haben Schneekristalle sechs Arme und nicht fünf?",["Wind formt sie beim Fallen zu Sechsecken","Wassermoleküle bilden im Eis ein Gitter aus Sechserringen","Sechs Arme sind für den Fall aerodynamisch am günstigsten"],1,"Die Form kommt von innen. Glatte Flächen wachsen am langsamsten und bleiben übrig, und das Gitter hat davon rundum genau sechs."],
+["Woher „weiß“ ein Arm, wie die anderen fünf wachsen?",["Er weiß es nicht, alle erleben dasselbe Wetter zur selben Zeit","Schwingungen im Eis übertragen die Information","Der Staubkern in der Mitte steuert alle Arme"],0,"Die Arme wachsen unabhängig. Sie sind sich so ähnlich, weil sie auf wenigen Millimetern dieselbe Geschichte teilen."],
+["Du findest auf dem Ärmel lauter feine Nadeln. Wo sind sie wohl gewachsen?",["Bei etwa −15 Grad in sehr trockener Luft","Bei etwa −5 Grad in feuchter Luft","Bei unter −30 Grad"],1,"Um −5 Grad wächst Eis bevorzugt in die Länge. Viel Feuchte macht aus Säulen dünne Nadeln."],
+["Ein Kristall hat eine glatte sechseckige Mitte und außen stark verzweigte Arme. Was ist passiert?",["Erst wuchs er schnell, dann langsam","Er ist unten angetaut","Erst wuchs er langsam, dann in feuchterer Luft schnell"],2,"Innen steht der Anfang, außen das Ende. Langsames Wachstum glättet, schnelles verzweigt. Außerdem begünstigt schon die zunehmende Größe das Verzweigen."],
+["Welche Aussage zu gleichen Schneeflocken stimmt?",["Winzige, schlichte Kristalle können unter dem Mikroskop gleich aussehen","Es gibt nur einige Tausend verschiedene Formen","Im Labor entstehen atomgenau identische Kristalle"],0,"Bei schlichten Prismen gibt es wenig zu unterscheiden. Große Sterne haben zu viele Merkmale, und auch Zwillinge aus dem Labor sind nur sehr ähnlich."]];
+let st=Q.map(()=>({c:-1,d:false}));
+const quiz=()=>{$('qs').innerHTML=Q.map(([q,o,r,e],i)=>`<fieldset class="card" style="background:var(--bg)"><legend style="float:left;width:100%">${i+1}. ${q}</legend><div style="clear:both">${o.map((x,j)=>`<label class="opt ${st[i].d?(j===r?'ok':j===st[i].c?'no':''):''}"><input type="radio" id="q${i}-${j}" name="q${i}" ${st[i].c===j?'checked':''} ${st[i].d?'disabled':''}>${x}</label>`).join('')}</div>${st[i].d?`<p class="ex"><strong>${st[i].c===r?'Richtig.':'Nicht ganz.'}</strong> ${e}</p>`:`<div><button class="st-btn primary" id="b${i}" ${st[i].c<0?'disabled':''}>Prüfen</button></div>`}</fieldset>`).join('');
+ const n=st.filter(x=>x.d).length,k=st.filter((x,i)=>x.d&&x.c===Q[i][2]).length;$('score').textContent=n===Q.length?`${k} von ${n} richtig.`+(k===n?' Alles verstanden.':' Die Erklärungen oben schließen die Lücken.'):''};
+$('qs').onchange=e=>{const m=e.target.id.match(/^q(\d)-(\d)$/);if(m){st[m[1]].c=+m[2];$('b'+m[1]).disabled=false}};
+$('qs').onclick=e=>{const m=e.target.id.match(/^b(\d)$/);if(m){st[m[1]].d=true;quiz()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
+const boot=d=>{if(Array.isArray(d?.st)&&d.st.length===Q.length)st=d.st;quiz()};
+quiz();if(hot?.ready)hot.ready(boot);
+}
+</script>
+</body></html>

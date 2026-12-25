@@ -1,0 +1,60 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T04:56:36Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Das Jahr 1021: ein Paper zerlegt",
+ "size": "9:16",
+ "order": [
+  "cover",
+  "problem",
+  "idee",
+  "kalender",
+  "probe",
+  "marke",
+  "fermi",
+  "paper",
+  "aufgabe",
+  "loesung",
+  "falle1",
+  "falle2",
+  "einwaende",
+  "dauer",
+  "ursache",
+  "fazit",
+  "quellen"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Das Datierungsproblem und die Idee",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Messdaten, Selbstversuch und Fallstricke",
+   "start": "marke"
+  },
+  "s3": {
+   "description": "Einwände, offene Fragen, Fazit",
+   "start": "einwaende"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  }
+ }
+}

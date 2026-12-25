@@ -1,0 +1,25 @@
+[
+ {
+  "datum": "2026-12-25",
+  "titel": "Das Jahr 1021: ein Paper zerlegt",
+  "leitfrage": "Wie datiert man einen Axthieb aufs Jahr genau? Wikinger fällten in Neufundland drei Bäume, und eine Zeitmarke in den Jahrringen verrät, wann.",
+  "gebiet": "Geschichte",
+  "farbe": "c-duo",
+  "format": "PDF",
+  "dauer": "20 min",
+  "datei": "einheiten/2026-12-25-wikinger-1021/wikinger-1021.pdf",
+  "bild": "einheiten/2026-12-25-wikinger-1021/vorschau.png",
+  "bildlage": "50% 35%"
+ },
+ {
+  "datum": "2026-12-24",
+  "titel": "Warum Schneeflocken sechs Arme haben",
+  "leitfrage": "Woher kommt die Sechs, und stimmt es, dass keine zwei Flocken gleich sind? Mit einer Flocke, die du selbst wachsen lässt.",
+  "gebiet": "Physik",
+  "farbe": "c-coop",
+  "format": "Interaktiv",
+  "dauer": "18 min",
+  "datei": "einheiten/2026-12-24-schneeflocken/",
+  "bild": "einheiten/2026-12-24-schneeflocken/vorschau.png"
+ }
+]
