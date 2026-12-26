@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Leben mit Arsen</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../assets/schriften.css">
+<style>
+/* Tokens aus dem Designsystem Spieltisch */
+:root,[data-theme="light"]{color-scheme:light;--bg:#eef1f4;--surface:#ffffff;--ink:#15202a;--muted:#586572;--line:#d9e0e7;--chip:#e4e9ee;--accent:#f2b422;--accent-ink:#15202a;--focus:#2b6fd6;--c-quick:#2a9d8f;--c-coop:#3f74cf;--c-conflict:#b8392f;--on-glass:#ffffff;--d-base:#090c0f;--d-fill:rgba(255,255,255,.07);--d-line:rgba(255,255,255,.13);--d-text:rgba(255,255,255,.92);--d-soft:rgba(255,255,255,.70)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e151b;--surface:#17212a;--ink:#e7edf2;--muted:#9babb8;--line:#273440;--chip:#22303b;--focus:#7fb0ff}}
+[data-theme="dark"]{color-scheme:dark;--bg:#0e151b;--surface:#17212a;--ink:#e7edf2;--muted:#9babb8;--line:#273440;--chip:#22303b;--focus:#7fb0ff}
+:root{--space-1:6px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--radius-md:12px;--radius-lg:16px;--radius-pill:999px;--ease-out:cubic-bezier(.2,.8,.2,1);--font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--font-body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--cat:var(--c-quick);--cat-text:#1f7a6f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+section,header,footer{padding:clamp(40px,7vw,72px) max(16px,env(safe-area-inset-left))}
+section+section:not(.dark){padding-top:0}.dark+section:not(.dark){padding-top:clamp(40px,7vw,72px)!important}
+.in{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-4)}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0;padding:0}
+h1{font:800 clamp(36px,8.5vw,64px)/1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+h1 mark{background:linear-gradient(transparent 70%,var(--accent) 70%,var(--accent) 94%,transparent 94%);color:inherit}
+h2{font:800 clamp(28px,6vw,44px)/1.05 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+h3{font:800 20px/1.2 var(--font-display)}
+p{max-width:62ch}.lead{font-size:clamp(18px,4.4vw,21px)}
+.eyebrow{font:600 12px/1.3 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--d-soft);display:flex;align-items:center;gap:var(--space-2)}
+.eyebrow svg{width:18px;height:18px;fill:var(--accent);flex:none}
+.dark{background:color-mix(in srgb,var(--c-quick) 30%,var(--d-base));color:var(--d-text)}
+header .in{max-width:1080px;display:grid;gap:var(--space-5);align-items:center}
+header .tx{display:flex;flex-direction:column;gap:var(--space-4)}
+@media(min-width:760px){header .in{grid-template-columns:1.1fr 1fr}}
+svg{display:block;width:100%;height:auto}svg text{font-family:var(--font-body)}
+.facts{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none}
+.st-fact{font:500 13.5px/1.2 var(--font-body);padding:9px 13px;border-radius:var(--radius-pill);background:var(--d-fill);border:1px solid var(--d-line);color:var(--d-text)}
+figcaption,.cap{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:var(--space-2)}
+.dark figcaption,.dark .cap{color:var(--d-soft)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.dark .card{background:var(--d-fill);border-color:var(--d-line)}
+.terms{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.st-mech{padding:14px var(--space-4);border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.st-mech dt{font-weight:700}.st-mech dd{margin-top:var(--space-1);color:var(--muted);font-size:14.5px;line-height:1.5}
+.dark .st-mech{background:var(--d-fill);border-color:var(--d-line)}.dark .st-mech dd{color:var(--d-soft)}
+.st-btn{font:600 14px/1.2 var(--font-body);min-height:44px;padding:8px var(--space-4);border:0;cursor:pointer;border-radius:var(--radius-md);background:var(--chip);color:var(--ink);text-align:left}
+.dark .st-btn{background:var(--d-fill);color:var(--on-glass);border:1px solid var(--d-line)}
+.st-btn[aria-pressed=true]{background:var(--cat-text);color:#fff}
+.dark .st-btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-2)}.col{display:grid;gap:var(--space-2)}
+.ans{border-top:1px solid var(--line);padding-top:var(--space-3)}.dark .ans{border-color:var(--d-line)}
+.ans b:first-child{display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4}
+th,td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border:0;font-weight:600;color:var(--muted);font-size:13.5px}tbody th{font-weight:500}
+td{font-variant-numeric:tabular-nums}
+.bar{display:grid;gap:4px}.bar div{height:22px;border-radius:6px;background:var(--cat)}.bar.x div{background:var(--accent)}
+.bar span{font-size:14px;display:flex;justify-content:space-between;gap:var(--space-3)}.bar span b{white-space:nowrap;flex:none}
+.take{font:800 clamp(24px,5.4vw,36px)/1.15 var(--font-display);letter-spacing:-.01em;max-width:none;text-wrap:balance}
+footer{font-size:12.5px;line-height:1.5;color:var(--muted)}footer li{margin-bottom:var(--space-2)}footer ul{padding-left:18px}
+</style>
+</head>
+<body>
+<header class="dark"><div class="in">
+<div class="tx">
+<p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 0-3.7 5.5C5.500 8.500 2 10 2 12c0 1.300 1.600 1.700 4.500 1.700C6 16.500 4 19 4 21c0 .7.5 1 1.200 1H10c.8 0 1.200-3.500 2-3.500s1.200 3.500 2 3.500h4.800c.7 0 1.200-.3 1.200-1 0-2-2-4.500-2.500-7.300 2.900 0 4.500-.4 4.500-1.700 0-2-3.500-3.500-6.300-4.500A4 4 0 0 0 12 2z"/></svg>Biochemie · Fallakte GFAJ-1</p>
+<h1>Kann Leben mit <mark>Arsen</mark> statt Phosphor auskommen?</h1>
+<p class="lead">2010 meldete ein Team in Science ein Bakterium, das Arsen in seine DNA einbaut. 2012 war der Befund widerlegt, 2025 zog die Zeitschrift das Paper zurück. Du bewertest die Beweise selbst und siehst, an welcher Stelle der Schluss brach.</p>
+<ul class="facts"><li class="st-fact">etwa 18 Minuten</li><li class="st-fact">5 Befunde, 1 entscheidender Test</li><li class="st-fact">ohne Rechnen</li></ul>
+</div>
+<figure><svg id="helix" viewBox="0 0 560 300" role="img" aria-label="DNA-Doppelhelix mit 25 Phosphatpositionen je Strang, eine davon ist durch Arsenat ersetzt"></svg>
+<figcaption>Die Behauptung als Bild: Rund 4 % der Phosphate im DNA-Rückgrat wären Arsenat, also etwa jede 25. Position. Schematisch.</figcaption></figure>
+</div></header>
+
+<section><div class="in">
+<h2>Warum die Idee nicht absurd war</h2>
+<p>Arsen steht im Periodensystem direkt unter Phosphor. Arsenat (AsO₄³⁻) und Phosphat (PO₄³⁻) sind beide tetraedrisch, haben sehr ähnliche pKₐ-Werte und tragen bei gleichem pH fast dieselbe Ladung. Viele Enzyme verwechseln sie. Das macht Arsenat giftig: Es gelangt über Phosphat-Transporter in die Zelle und wird dort wie Phosphat verarbeitet, aber die Produkte zerfallen.</p>
+<div class="card"><table>
+<thead><tr><th>Eigenschaft</th><th>Phosphat</th><th>Arsenat</th></tr></thead>
+<tbody>
+<tr><th>Thermochemischer Radius</th><td>2,38 Å</td><td>2,48 Å</td></tr>
+<tr><th>Bindung zum Sauerstoff</th><td>1,52 bis 1,54 Å</td><td>1,68 bis 1,71 Å</td></tr>
+<tr><th>Hydrolyse des Glucose-6-Esters</th><td>4 · 10⁻⁹ s⁻¹</td><td>4 · 10⁻⁴ s⁻¹</td></tr>
+<tr><th>Daraus: Halbwertszeit</th><td>gut 5 Jahre</td><td>knapp 30 Minuten</td></tr>
+</tbody></table>
+<p class="cap" style="margin:0">Å (Ångström) = 0,1 Nanometer, etwa die Größe eines Atoms. s⁻¹ = pro Sekunde: 4 · 10⁻⁴ s⁻¹ heißt, dass je Sekunde 0,04 % der Moleküle zerfallen.</p></div>
+<p>Die letzten beiden Zeilen sind der Kern des chemischen Einwands. Im Radius unterscheiden sich die Ionen um rund 4 %, in der Bindungslänge um rund 11 %. Beim Glucose-6-Ester unterscheidet sich die Zerfallsrate in Wasser dagegen um einen Faktor von etwa 100.000. Die As–O-Bindungen sind länger, und das Arsenatom nimmt ein angreifendes Wassermolekül leichter als zusätzlichen Bindungspartner auf.</p>
+<p>Für ein Erbmolekül ist genau das entscheidend. Das Rückgrat der DNA besteht aus Phosphodiestern: Jedes Phosphat verknüpft zwei Zucker. Eine Arbeit von 2011 schätzte, dass die entsprechenden Arsenat-Bindungen in Wasser zur Hälfte in weniger als 0,1 Sekunden brechen. Das ist eine Schätzung auf dünner Datenbasis, keine Messung an DNA.</p>
+<dl class="terms">
+<div class="st-mech"><dt>Phosphodiester</dt><dd>Phosphat mit Esterbindungen zu zwei Zuckern. Die verbleibende negative Ladung schreckt angreifendes Wasser ab und macht DNA sehr haltbar.</dd></div>
+<div class="st-mech"><dt>Extremophil</dt><dd>Organismus, der unter für die meisten Lebewesen tödlichen Bedingungen wächst, hier in salzigem, alkalischem, arsenreichem Wasser.</dd></div>
+</dl>
+</div></section>
+
+<section><div class="in">
+<h2>Das Experiment von 2010</h2>
+<p>Felisa Wolfe-Simon und Kollegen nahmen Sediment aus dem Mono Lake in Kalifornien, dessen Wasser rund 200 µM Arsen enthält. Sie verdünnten die Kultur immer wieder in ein Medium ohne zugesetztes Phosphat, dafür mit Arsenat. Übrig blieb ein Stamm aus der Familie der Halomonadaceae: GFAJ-1.</p>
+<dl class="terms">
+<div class="st-mech"><dt>mM und µM: Konzentration</dt><dd>M steht für molar, also Mol pro Liter. 1 mM (millimolar) ist ein Tausendstel davon, 1 µM (mikromolar) ein Millionstel. 40 mM sind demnach 40.000 µM.</dd></div>
+<div class="st-mech"><dt>fg: Masse</dt><dd>1 fg (Femtogramm) sind 10⁻¹⁵ Gramm. In dieser Größenordnung liegt der Phosphorgehalt einer einzelnen Bakterienzelle.</dd></div>
+</dl>
+<p>Dieser Stamm wuchs mit 40 mM Arsenat und ohne Phosphatzusatz. Mit Phosphat wuchs er schneller. Ohne beides wuchs er nicht. Das Team schloss, GFAJ-1 ersetze Phosphor durch Arsen, und zwar auch in Nukleinsäuren und Proteinen.</p>
+<p>Eine Angabe im Paper wurde später wichtig: Das „phosphatfreie“ Medium enthielt durch Verunreinigungen der Salze im Mittel <strong>3,1 µM Phosphat</strong>.</p>
+</div></section>
+
+<section class="dark"><div class="in">
+<h2>Fünf Befunde: Was tragen sie?</h2>
+<p>Es stehen zwei Erklärungen gegeneinander. <strong>Einbau:</strong> Arsenat sitzt kovalent im DNA-Rückgrat. <strong>Sparen:</strong> Die Zelle lebt von Phosphatspuren, und das Arsenat ist nur Begleitmaterial. Tippe bei jedem Befund an, was er für diese Frage hergibt.</p>
+<div id="quiz" class="col" style="gap:16px"></div>
+</div></section>
+
+<section style="padding-top:clamp(40px,7vw,72px)"><div class="in">
+<h2>Welcher Test trennt die Erklärungen?</h2>
+<p>Eine Messung kam der Frage 2010 am nächsten: Das Team bestimmte Arsen auch in DNA aus Gelbanden. Daraus stammt die Schätzung von 4 %. Kritiker hielten diese DNA für nicht ausreichend gereinigt. Und gemessen wurde das Element, nicht seine Bindung.</p>
+<p>Ein guter Test ist einer, bei dem beide Erklärungen Verschiedenes vorhersagen. Du hast die Zellen und ein gut ausgestattetes Labor. Womit fängst du an?</p>
+<div class="card"><div id="tests" class="col"></div><div id="testans" aria-live="polite"></div></div>
+</div></section>
+
+<section><div class="in">
+<h2>Was die Massenspektrometrie fand</h2>
+<p>Marshall Reaves, Rosemary Redfield, Leonid Kruglyak und Kollegen ließen GFAJ-1 mit 40 mM Arsenat und nur 3,5 µM Phosphat wachsen. Sie reinigten die DNA gründlich, trennten sie im Cäsiumchlorid-Gradienten nach Dichte auf und zerlegten sie mit Enzymen in einzelne Nukleotide. Dann suchten sie das Arsenat im Massenspektrometer.</p>
+<div class="card" role="img" aria-label="Balken auf logarithmischer Skala: erwartet 122000 Zählimpulse, gemessen 157 bis 373, Wasser-Blindwert 329">
+<h3>Arsenat-Signal in den DNA-Fraktionen</h3>
+<div class="bar x"><span>Erwartet, wenn 4 % Arsenat eingebaut wären<b>≈ 122.000</b></span><div style="width:100%"></div></div>
+<div class="bar"><span>Gemessen in den DNA-reichen Fraktionen<b>157 bis 373</b></span><div style="width:51%"></div></div>
+<div class="bar"><span>Reines Wasser als Blindwert<b>329</b></span><div style="width:49.5%"></div></div>
+<p class="cap" style="margin:0">Zählimpulse des Detektors, logarithmische Skala ab 1. Die halbe Balkenlänge entspricht hier nur rund einem Dreihundertstel des Signals. Der mittlere Balken zeigt den höchsten Messwert.</p>
+</div>
+<p>In der gereinigten DNA war das Arsenat-Signal nicht vom Blindwert zu unterscheiden. Die Nachweisgrenze lag bei einem As:P-Verhältnis unter 0,1 %, also etwa beim Fünfzigstel dessen, was die Schätzung von 2010 verlangt hätte. Auch Nukleotide mit Arsen fanden sich nicht. Hier räumen die Autoren eine Lücke ein: Vergleichssubstanzen für solche Moleküle gab es nicht, das Verfahren ließ sich an ihnen also nicht eichen.</p>
+<p>Am aufschlussreichsten ist ein Zwischenschritt. Die ersten DNA-Präparate enthielten tatsächlich Arsenat, aber <strong>freies</strong>. Dreimaliges Waschen mit Wasser entfernte es weitgehend. Unterschiede in der Reinheit der DNA können den Widerspruch zwischen beiden Laboren nach Ansicht der Autoren gut erklären.</p>
+<p>Bleibt die Lücke: Was, wenn eingebautes Arsenat beim Reinigen zerfallen ist? Dagegen steht der fünfte Befund. Wären die Bindungen stabil, hätte man sie gemessen. Wären sie instabil, wäre die DNA in Stücke zerfallen. Beides trat nicht ein. Erst zusammen schließen die Versuche den Einbau in der behaupteten Größenordnung aus.</p>
+<p>Zeitgleich kam eine Gruppe um Tobias Erb und Julia Vorholt an der ETH Zürich zum selben Schluss: In Nukleinsäure-Extrakten lag Arsen unter einem Promille des Phosphors. Ohne ausreichend Phosphat wuchs GFAJ-1 auch mit Arsenat nicht. Einige arsenhaltige Zucker fanden sie zwar, diese entstehen aber auch ohne Zutun der Zelle.</p>
+</div></section>
+
+<section class="dark"><div class="in">
+<h2>Der eigentliche Trick: ein Winkel</h2>
+<p>Wie überlebt eine Zelle mit mindestens 10.000-mal mehr Arsenat als Phosphat um sich herum? Sie muss das richtige Ion fast fehlerfrei herausfischen. Das erledigen Phosphat-Bindeproteine im Raum zwischen innerer und äußerer Membran, die Phosphat an den Transporter weiterreichen.</p>
+<p>Ein Team um Mikael Elias und Dan Tawfik fand 2012, dass solche Proteine Phosphat mindestens 500-fach bevorzugen. Ein Protein aus GFAJ-1 schafft rund <strong>4.500-fach</strong>, und sein Gen wird bei Phosphatmangel stark abgelesen. Den Mechanismus zeigte die Kristallstruktur des verwandten Proteins aus <em>Pseudomonas fluorescens</em>.</p>
+<div class="card">
+<div class="row" id="ion"><button class="st-btn" aria-pressed="true" data-i="0">Phosphat gebunden</button><button class="st-btn" aria-pressed="false" data-i="1">Arsenat gebunden</button></div>
+<svg id="angle" viewBox="0 0 360 230" role="img" aria-label="Wasserstoffbrücke zwischen Aspartat 62 und dem gebundenen Ion"></svg>
+<p id="angletext" aria-live="polite"></p>
+<p class="cap" style="margin:0">Schema mit den gemessenen Winkeln, in eine Ebene gelegt.</p>
+</div>
+<p>Das Protein tastet also nicht grob die Größe ab, denn in die Bindetasche passen beide. Es nutzt eine besonders kurze Wasserstoffbrücke von etwa 2,5 Å, die nur bei nahezu idealer Geometrie ihre volle Stärke erreicht. Die etwas längere As–O-Bindung verbiegt sie. Ein Größenunterschied von wenigen Prozent wird so zu einem großen Unterschied in der Bindung.</p>
+<p>Damit kehrt sich die Geschichte von 2010 um: GFAJ-1 ist nicht deshalb bemerkenswert, weil es Arsenat verwendet, sondern weil es Arsenat so gut fernhält.</p>
+</div></section>
+
+<section style="padding-top:clamp(40px,7vw,72px)"><div class="in">
+<h2>Was bis heute nicht aufgeht</h2>
+<p>Ein Rest bleibt. Im Originalversuch wuchsen die Zellen <em>nur dann</em>, wenn Arsenat dabei war. Phosphatspuren allein erklären das nicht, denn die waren auch in der Kontrolle vorhanden.</p>
+<div class="terms">
+<div class="card"><h3>Erklärung 1: Recycling</h3><p>Georgeta Basturea und Kollegen zeigten 2012 an <em>E. coli</em>: Arsenat löst einen massiven Abbau der Ribosomen aus, und deren RNA setzt Phosphat frei. Weniger als 1 % der Zellen überlebten, wuchsen dann aber nach rund 80 Stunden Pause weiter. Das Muster ähnelt dem von GFAJ-1. An GFAJ-1 selbst haben sie es nicht gemessen.</p></div>
+<div class="card"><h3>Erklärung 2: anderes Medium</h3><p>Bei Reaves wuchs GFAJ-1 ohne kleine Zusätze wie Glutamat überhaupt nicht, auch nicht mit viel Phosphat. Arsenat half dort nicht. Vielleicht enthielt das Arsenat von 2010 eine Verunreinigung, die den Zusatz ersetzte. Das ist eine Vermutung. Die Ursache des Widerspruchs nennen die Autoren ungeklärt.</p></div>
+</div>
+<p>Streng genommen ist auch nicht bewiesen, dass <em>nie</em> ein Arsenatom in die DNA gerät. Belegt ist eine Obergrenze. Ein Einbau unterhalb davon könnte Phosphat aber nicht funktionell ersetzen, und das war die Behauptung.</p>
+</div></section>
+
+<section><div class="in">
+<h2>Falsch, aber nicht gefälscht: zurückziehen?</h2>
+<p>Am 24. Juli 2025 zog Science das Paper zurück, gegen den Willen der Autoren. Die Redaktion betonte, sie sehe keinen Betrug und kein Fehlverhalten. Maßstab sei inzwischen, ob die Experimente die zentralen Schlüsse tragen. Wie hättest du entschieden? Du bekommst jeweils das stärkste Gegenargument.</p>
+<div class="card"><div class="row" id="vote"><button class="st-btn" aria-pressed="false" data-i="0">Zurückziehen</button><button class="st-btn" aria-pressed="false" data-i="1">Stehen lassen</button></div><div id="voteans" aria-live="polite"></div></div>
+</div></section>
+
+<section class="dark"><div class="in">
+<p class="eyebrow">Zum Mitnehmen</p>
+<p class="take">Ein Befund stützt eine Hypothese nur so weit, wie er mit ihr wahrscheinlicher ist als ohne sie.</p>
+<p>Vier der fünf Befunde passten zum Einbau. Keiner davon schloss aber aus, dass das Arsenat nur an der Probe hing oder anders wirkte. Es fehlte nicht an Daten, sondern an der Unterscheidung: gründlich waschen und dann nach der Bindung suchen, nicht nur nach dem Element.</p>
+</div></section>
+
+<footer><div class="in"><h3>Quellen</h3><ul>
+<li>Wolfe-Simon F. et al. (2010/2011): A Bacterium That Can Grow by Using Arsenic Instead of Phosphorus. Science 332, 1163. DOI 10.1126/science.1197258. Zurückgezogen 2025.</li>
+<li>Reaves M. L. et al. (2012): Absence of Detectable Arsenate in DNA from Arsenate-Grown GFAJ-1 Cells. Science 337, 470. Manuskriptfassung PMC3845625.</li>
+<li>Erb T. J. et al. (2012): GFAJ-1 Is an Arsenate-Resistant, Phosphate-Dependent Organism. Science 337, 467. DOI 10.1126/science.1218455. Nur Abstract gelesen.</li>
+<li>Elias M. et al. (2012): The molecular basis of phosphate discrimination in arsenate-rich environments. Nature 491, 134. DOI 10.1038/nature11517. Nur Abstract gelesen, Winkel aus der Zusammenfassung der ESRF (Spotlight on Science 178).</li>
+<li>Basturea G. N. et al. (2012): Growth of a Bacterium That Apparently Uses Arsenic Instead of Phosphorus Is a Consequence of Massive Ribosome Breakdown. J. Biol. Chem. 287, 28816. PMC3436571.</li>
+<li>Tawfik D. S., Viola R. E. (2011): Arsenate Replacing Phosphate. Biochemistry 50, 1128. PMC3070116.</li>
+<li>Rosen B. P. et al. (2011): Life and death with arsenic. BioEssays 33, 350. PMC3801090.</li>
+<li>Zur Halbwertszeit von Arsenat-DNA: Nature News Blog (2011) über Fekry, Tipton und Gates, ACS Chem. Biol. 6, 127. Originalarbeit nicht gelesen.</li>
+<li>Zum Rückzug: Retraction Watch, 24. Juli 2025; Scientific American, Juli 2025.</li>
+</ul></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// Helix: 25 Positionen je Strang
+{let back='',front='',rung='';const N=25,x=i=>24+i*21.3,y=(i,p)=>150+92*Math.sin(i*2*Math.PI/10.5+p),z=(i,p)=>Math.cos(i*2*Math.PI/10.5+p);
+for(let i=0;i<N;i++){rung+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(i,0)}" y2="${y(i,2.3)}" stroke="rgba(255,255,255,.16)" stroke-width="4"/>`}
+for(const p of[0,2.3]){let d='';for(let t=0;t<=(N-1)*6;t++){const i=t/6;d+=(t?'L':'M')+x(i).toFixed(1)+' '+y(i,p).toFixed(1)}
+back+=`<path d="${d}" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="3"/>`;
+for(let i=0;i<N;i++){const as=(p===0&&i===13)||(p&&i===4),r=as?13:6+1.5*z(i,p);front+=`<circle cx="${x(i)}" cy="${y(i,p)}" r="${r}" fill="${as?'var(--accent)':'var(--c-quick)'}" stroke="rgba(9,12,15,.6)" stroke-width="1.5"/>`+(as?`<text x="${x(i)}" y="${y(i,p)+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#15202a">As</text>`:'')}}
+$('#helix').innerHTML=rung+back+front}
+
+const opt=['Belegt den Einbau','Passt zu beidem','Spricht gegen Einbau'];
+const Q=[
+['Wachstum','Mit 40 mM Arsenat und ohne Phosphatzusatz stieg die Zellzahl in sechs Tagen auf mehr als das 20-Fache. Ohne Arsenat und ohne Phosphat: kein Wachstum.',1,'Im Medium waren 3,1 µM Phosphat. Bei etwa 2 · 10⁷ Zellen pro Milliliter wären das bis zu 5 fg (Femtogramm) Phosphor je Zelle, und das Genom braucht nach Angabe des Papers nur rund 0,4 fg. Das Genom allein wäre damit gedeckt. Ob es für die ganze Zelle samt RNA reicht, zeigt die Rechnung nicht, und das Team selbst hielt die Menge für unzureichend. Bei Reaves und Kollegen wuchs GFAJ-1 später aber mit ähnlich wenig Phosphat auch ohne Arsenat. Dass Arsenat hier das Wachstum anstieß, bleibt erklärungsbedürftig, sagt aber nichts über einen Einbau in DNA.'],
+['Elementanalyse','Die Trockenmasse arsenatgewachsener Zellen enthielt im Mittel 0,19 % Arsen und 0,019 % Phosphor.',1,'Die Methode misst, wie viel Arsen in der Probe ist, nicht wo es sitzt. Wer in 40 mM Arsenat schwimmt, nimmt welches auf. Zudem schwankte der Arsenwert stark: 0,19 ± 0,25 %, die Streuung ist größer als der Mittelwert.'],
+['Radioaktives Arsenat','Zellen bekamen ⁷³As-markiertes Arsenat. Nach der Extraktion lagen 11 % der Markierung in der wässrigen Fraktion mit DNA und RNA, 80 % in der Phenol-Fraktion.',1,'Eine solche Extraktion trennt nach Löslichkeit, nicht nach Bindung. Freies Arsenat ist selbst gut wasserlöslich und kann mit der DNA in der wässrigen Phase landen. Die Fraktion heißt nach dem Molekül, das man dort erwartet, enthält aber auch anderes.'],
+['Röntgenabsorption','Das Arsen war fünfwertig und von vier Sauerstoffatomen im Abstand von 1,73 Å umgeben. Weiter außen passte das Signal zu Kohlenstoff, ähnlich wie bei Phosphor in DNA.',1,'Gemessen wurden ganze Zellen, nicht gereinigte DNA. Vier Sauerstoffnachbarn hat auch freies Arsenat. Aussagekräftig wäre die zweite Schale, also der Kohlenstoff. Die Autoren meinten, das Signal passe nicht zu freiem Arsenat. Kritiker hielten diese Schale für nicht eindeutig zugeordnet: Auch Arsenat, das nur an DNA haftet, könne so ein Signal liefern.'],
+['Haltbarkeit der DNA','DNA aus arsenatgewachsenen Zellen bestand aus Stücken von über 30.000 Basenpaaren. Nach zwei Monaten bei 4 °C war kein Zerfall zu sehen. (Messung von Reaves und Kollegen, 2012)',2,'Säße an jeder 25. Stelle ein Arsenat und zerfielen diese Bindungen in Wasser so schnell wie geschätzt, bliebe von langer DNA nichts übrig. Die Autoren leiten ab, dass Arsenatome mindestens 25.000 Basen auseinanderliegen müssten. Das Argument setzt voraus, dass die Bindungen in DNA wirklich so instabil sind. Deshalb brauchte es zusätzlich eine direkte Messung.']];
+$('#quiz').innerHTML=Q.map((q,k)=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]}</p><div class="row">${opt.map((o,j)=>`<button class="st-btn" aria-pressed="false" data-q="${k}" data-j="${j}">${o}</button>`).join('')}</div><div id="a${k}" aria-live="polite"></div></div>`).join('');
+const press=b=>{for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b)};
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(b);const q=Q[b.dataset.q],ok=+b.dataset.j===q[2];$('#a'+b.dataset.q).innerHTML=`<div class="ans"><b>${ok?'Genau':'Eher nicht'}: ${opt[q[2]]}</b><p>${q[3]}</p></div>`});
+
+const T=[
+['Mehr Arsenat zugeben und prüfen, ob die Zellen schneller wachsen','Trennt nicht','Auch wenn das Wachstum zunimmt, kann Arsenat indirekt wirken, etwa indem es Phosphatvorräte der Zelle freisetzt oder Verunreinigungen mitbringt. Beide Erklärungen überstehen jedes Ergebnis.'],
+['Den Arsengehalt ganzer Zellen noch genauer messen','Trennt nicht','Ein präziserer Wert für das falsche Merkmal. Strittig ist nicht, ob Arsen in der Zelle ist, sondern ob es kovalent im Rückgrat der DNA sitzt.'],
+['DNA gründlich reinigen, in Nukleotide zerlegen und dort nach Arsenat suchen','Trennt am besten','Stabil eingebautes Arsen bleibt durch alle Waschschritte bei der DNA und wandert mit ihr im Dichtegradienten. Sitzt es bloß lose daran, verschwindet es. Das ist der Versuch, der 2012 gemacht wurde. Eine Lücke hat er: Zerfallen die Bindungen sofort, ginge auch eingebautes Arsen verloren. Wie sie sich schließen lässt, steht im nächsten Abschnitt.'],
+['Phosphatspuren so weit wie möglich entfernen und mit Arsenat wachsen lassen','Trennt eine andere Frage','Damit prüfst du, ob Arsenat Phosphat <em>ersetzt</em>. Wächst nichts, braucht die Zelle Phosphat, und so ging es 2012 in Zürich aus. Ob daneben etwas Arsenat in die DNA gerät, bleibt offen. Beide Versuche ergänzen sich.']];
+$('#tests').innerHTML=T.map((t,i)=>`<button class="st-btn" aria-pressed="false" data-i="${i}">${t[0]}</button>`).join('');
+$('#tests').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(b);const t=T[b.dataset.i];$('#testans').innerHTML=`<div class="ans"><b>${t[1]}</b><p>${t[2]}</p></div>`});
+
+const V=['<b>Dagegen spricht:</b><p>Wissenschaft korrigiert sich durch Widerlegung, nicht durch Löschen. Die Autoren stehen zu ihren Daten und verweisen darauf, dass ihnen weder Fehlverhalten noch ein konkreter Fehler vorgeworfen werde. Der Chemiker Steven Benner, 2010 selbst einer der ersten Skeptiker, fand: Das Paper war falsch, aber nicht betrügerisch, und sollte stehen bleiben. Auch ein NASA-Vertreter bat Science, die Entscheidung zu überdenken.</p>',
+'<b>Dagegen spricht:</b><p>Ein nicht zurückgezogenes Paper bleibt formal gültige Literatur. Die Redaktion hält den Hauptschluss für auf fehlerhaften Daten gegründet, weil die Nukleinsäuren nicht ausreichend gereinigt waren. Auch Leonid Kruglyak, Mitautor der Widerlegung, und Bruce Alberts, 2010 Chefredakteur von Science, befürworten es, klar falsche Arbeiten auch ohne Betrug zurückzuziehen.</p>'];
+$('#vote').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(b);$('#voteans').innerHTML=`<div class="ans">${V[b.dataset.i]}</div>`});
+
+// Wasserstoffbrücke
+const A=[{el:'P',xoh:108.7,oho:179.1,coh:122,l:104,c:'var(--c-quick)',t:'<strong>Gestreckt:</strong> Die Brücke O–H···O misst 179°, der Winkel P–O–H 109°. Das liegt nahe an den Idealwerten, die Brücke ist fest.'},{el:'As',xoh:95.4,oho:162,coh:127,l:114,c:'var(--accent)',t:'<strong>Geknickt:</strong> Die Brücke O–H···O misst nur 162°, der Winkel As–O–H 95°. Das Ion bindet, aber deutlich schlechter.'}];
+const draw=i=>{const a=A[i],r=Math.PI/180,H=[176,120],Od=[92,120],dev=(180-a.oho)*r,O2=[H[0]+84*Math.cos(dev),H[1]+84*Math.sin(dev)],
+back=Math.atan2(H[1]-O2[1],H[0]-O2[0]),X=[O2[0]+a.l*.8*Math.cos(back+a.xoh*r),O2[1]+a.l*.8*Math.sin(back+a.xoh*r)],
+C=[Od[0]+62*Math.cos(a.coh*r),Od[1]+62*Math.sin(a.coh*r)];
+const ln=(p,q,x='')=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="rgba(255,255,255,.7)" stroke-width="5" ${x}/>`,
+at=(p,rr,f,t,c='#fff')=>`<circle cx="${p[0]}" cy="${p[1]}" r="${rr}" fill="${f}"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${c}">${t}</text>`;
+$('#angle').innerHTML=ln(C,Od)+ln(Od,H,'stroke-dasharray="3 7" stroke-linecap="round"')+ln(H,O2)+ln(O2,X)
++at(C,15,'#3f5c6e','C')+at(Od,17,'var(--c-conflict)','O')+at(H,12,'#fff','H','#15202a')+at(O2,17,'var(--c-conflict)','O')+at(X,i?26:22,a.c,a.el,i?'#15202a':'#fff')
++`<text x="176" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${Math.round(a.oho)}°</text><text x="16" y="214" font-size="13" fill="rgba(255,255,255,.75)">Aspartat 62 (Protein)</text><text x="344" y="214" text-anchor="end" font-size="13" fill="rgba(255,255,255,.75)">gebundenes Ion</text>`;
+$('#angletext').innerHTML=a.t};
+draw(0);$('#ion').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(b);draw(+b.dataset.i)});
+}
+</script>
+</body></html>
