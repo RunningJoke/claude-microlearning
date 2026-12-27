@@ -1,5 +1,16 @@
 [
  {
+  "datum": "2026-12-27",
+  "titel": "Was der Boden über Magma verrät",
+  "leitfrage": "Was lässt sich aus der Hebung eines Vulkans über das Magma darunter schließen, und was nicht? Mit zwei Simulationen und vier Fragen für jede Rückrechnung.",
+  "gebiet": "Vulkanologie",
+  "farbe": "c-quick",
+  "format": "Interaktiv",
+  "dauer": "18 min",
+  "datei": "einheiten/2026-12-27-magma-boden/",
+  "bild": "einheiten/2026-12-27-magma-boden/vorschau.png"
+ },
+ {
   "datum": "2026-12-26",
   "titel": "Leben mit Arsen",
   "leitfrage": "Kann Leben mit Arsen statt Phosphor auskommen? Fünf Befunde, ein entscheidender Test und ein Paper, das nach 15 Jahren zurückgezogen wurde.",

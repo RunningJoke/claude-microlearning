@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Was der Boden über Magma verrät</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../assets/schriften.css">
+<style>
+/* Tokens aus dem Designsystem Spieltisch */
+:root,[data-theme="light"]{color-scheme:light;--bg:#eef1f4;--surface:#ffffff;--ink:#15202a;--muted:#586572;--line:#d9e0e7;--chip:#e4e9ee;--accent:#f2b422;--accent-ink:#15202a;--focus:#2b6fd6;--c-quick:#2a9d8f;--c-coop:#3f74cf;--c-conflict:#b8392f;--c-duo:#e0694a;--stage:#0d1318;--on-glass:#ffffff;--d-base:#090c0f;--d-fill:rgba(255,255,255,.07);--d-line:rgba(255,255,255,.13);--d-text:rgba(255,255,255,.92);--d-soft:rgba(255,255,255,.70)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e151b;--surface:#17212a;--ink:#e7edf2;--muted:#9babb8;--line:#273440;--chip:#22303b;--focus:#7fb0ff}}
+[data-theme="dark"]{color-scheme:dark;--bg:#0e151b;--surface:#17212a;--ink:#e7edf2;--muted:#9babb8;--line:#273440;--chip:#22303b;--focus:#7fb0ff}
+:root{--space-1:6px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--radius-md:12px;--radius-lg:16px;--radius-pill:999px;--ease-out:cubic-bezier(.2,.8,.2,1);--font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--font-body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--cat:var(--c-quick);--cat-text:#1f7a6f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+section,header,footer{padding:clamp(40px,7vw,72px) max(16px,env(safe-area-inset-left))}
+section+section:not(.dark){padding-top:0}.dark+section:not(.dark){padding-top:clamp(40px,7vw,72px)!important}
+.in{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-4)}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0;padding:0}
+h1{font:800 clamp(36px,8.5vw,64px)/1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+h1 mark{background:linear-gradient(transparent 70%,var(--accent) 70%,var(--accent) 94%,transparent 94%);color:inherit}
+h2{font:800 clamp(28px,6vw,44px)/1.05 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+h3{font:800 20px/1.2 var(--font-display)}
+p{max-width:62ch}.lead{font-size:clamp(18px,4.4vw,21px)}
+.eyebrow{font:600 12px/1.3 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--d-soft);display:flex;align-items:center;gap:var(--space-2)}
+.eyebrow svg{width:18px;height:18px;fill:var(--accent);flex:none}
+.dark{background:color-mix(in srgb,var(--c-quick) 30%,var(--d-base));color:var(--d-text)}
+header .in{max-width:1080px;display:grid;gap:var(--space-5);align-items:center}
+header .tx{display:flex;flex-direction:column;gap:var(--space-4)}
+@media(min-width:760px){header .in{grid-template-columns:1.1fr 1fr}}
+svg{display:block;width:100%;height:auto}svg text{font-family:var(--font-body)}
+.facts{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none}
+.st-fact{font:500 13.5px/1.2 var(--font-body);padding:9px 13px;border-radius:var(--radius-pill);background:var(--d-fill);border:1px solid var(--d-line);color:var(--d-text)}
+figcaption,.cap{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:var(--space-2)}
+.dark figcaption,.dark .cap{color:var(--d-soft)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.dark .card{background:var(--d-fill);border-color:var(--d-line)}
+.terms{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.st-mech{padding:14px var(--space-4);border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.st-mech dt{font-weight:700}.st-mech dd{margin-top:var(--space-1);color:var(--muted);font-size:14.5px;line-height:1.5}
+.dark .st-mech{background:var(--d-fill);border-color:var(--d-line)}.dark .st-mech dd{color:var(--d-soft)}
+.st-btn{font:600 14px/1.2 var(--font-body);min-height:44px;padding:8px var(--space-4);border:0;cursor:pointer;border-radius:var(--radius-md);background:var(--chip);color:var(--ink);text-align:left}
+.dark .st-btn{background:var(--d-fill);color:var(--on-glass);border:1px solid var(--d-line)}
+.st-btn[aria-pressed=true]{background:var(--cat-text);color:#fff}
+.dark .st-btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-2)}.col{display:grid;gap:var(--space-2)}
+.ans{border-top:1px solid var(--line);padding-top:var(--space-3)}.dark .ans{border-color:var(--d-line)}
+.ans b:first-child{display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4}
+th,td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border:0;font-weight:600;color:var(--muted);font-size:13.5px}tbody th{font-weight:500}
+td{font-variant-numeric:tabular-nums}
+.bar{display:grid;gap:4px}.bar div{height:22px;border-radius:6px;background:var(--cat)}.bar.x div{background:var(--accent)}
+.bar span{font-size:14px;display:flex;justify-content:space-between;gap:var(--space-3)}.bar span b{white-space:nowrap;flex:none}
+.take{font:800 clamp(24px,5.4vw,36px)/1.15 var(--font-display);letter-spacing:-.01em;max-width:none;text-wrap:balance}
+footer{font-size:12.5px;line-height:1.5;color:var(--muted)}footer li{margin-bottom:var(--space-2)}footer ul{padding-left:18px}
+
+.formula{font:500 clamp(17px,4.6vw,22px)/1.5 "Cambria Math",Cambria,Georgia,serif;overflow-x:auto;white-space:nowrap;padding:4px 0}
+.formula i{font-style:italic}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .2em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em 2px}.fr>span:last-child{padding:2px .3em 0}
+.sym{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14.5px;line-height:1.45}.sym dt{font:italic 500 17px/1.3 Cambria,Georgia,serif}.sym dd{color:var(--muted)}
+label{font-size:14.5px;font-weight:600;display:grid;gap:2px}label span{display:flex;justify-content:space-between;gap:12px}
+input[type=range]{width:100%;height:44px;accent-color:var(--cat-text);margin:0}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}.read div{background:var(--chip);border-radius:var(--radius-md);padding:10px}.read b{display:block;font:800 19px/1.2 var(--font-display);font-variant-numeric:tabular-nums}.read span{font-size:13px;line-height:1.3;color:var(--muted);display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}.key span{display:inline-flex;align-items:center;gap:8px}.key svg{width:30px;height:10px;flex:none}
+.dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--muted)}.dots i.e{background:var(--c-conflict);border-color:var(--c-conflict)}
+.duo{display:grid;gap:var(--space-4);grid-template-columns:minmax(0,1fr)}@media(min-width:620px){.duo{grid-template-columns:54fr 144fr}}
+.duo h3 small{display:block;font:500 14px/1.4 var(--font-body);color:var(--muted);margin-top:4px}
+ol.q4{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-3)}ol.q4 b{display:block}
+header h1{overflow-wrap:break-word;hyphens:manual}
+</style></head>
+<body>
+<header class="dark"><div class="in">
+<div class="tx">
+<p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 0-3.7 5.5C5.500 8.500 2 10 2 12c0 1.300 1.600 1.700 4.500 1.700C6 16.500 4 19 4 21c0 .7.5 1 1.200 1H10c.8 0 1.200-3.500 2-3.500s1.200 3.500 2 3.500h4.800c.7 0 1.200-.3 1.200-1 0-2-2-4.500-2.500-7.300 2.900 0 4.500-.4 4.500-1.700 0-2-3.500-3.500-6.300-4.500A4 4 0 0 0 12 2z"/></svg>Vulkanologie · Inverse Probleme</p>
+<h1>Was verrät der <mark>Boden</mark> über das Magma darunter?</h1>
+<p class="lead">Vor manchen Ausbrüchen hebt sich ein Vulkan um Zentimeter bis Meter. Daraus schließen Fachleute auf Tiefe und Volumen einer Quelle, die niemand sehen kann. Du lernst das Modell dafür kennen und die Stellen, an denen es mehr verspricht, als die Daten hergeben.</p>
+<ul class="facts"><li class="st-fact">etwa 18 Minuten</li><li class="st-fact">2 Simulationen, 3 Denkfragen</li><li class="st-fact">ohne Rechnen</li></ul>
+</div>
+<figure><svg id="hero" viewBox="0 0 560 360" role="img" aria-label="Schnitt durch die Erdkruste: Eine Druckquelle in der Tiefe wölbt die Oberfläche auf, Pfeile zeigen nach oben und nach außen"></svg>
+<figcaption>Eine Druckquelle verschiebt den Boden nach oben und nach außen. Die Pfeile sind mit dem Modell aus dieser Einheit berechnet und stark überhöht.</figcaption></figure>
+</div></header>
+
+<section><div class="in">
+<h2>Vorwärts leicht, rückwärts schwer</h2>
+<p>Kennst du Tiefe, Form und Druck einer Magmakammer, kannst du ausrechnen, wie sich die Oberfläche verformt. Das ist das <strong>Vorwärtsproblem</strong>. An echten Vulkanen liegt der Fall umgekehrt: Gemessen ist die Oberfläche, gesucht ist die Quelle. Das ist das <strong>inverse Problem</strong>.</p>
+<p>In der Regelungstechnik heißt die Schwierigkeit Identifizierbarkeit: Welche Parameter legen die Ausgangsdaten überhaupt fest, und welche bleiben auch bei perfekter Messung offen? Am Vulkan lässt sich das besonders gut zeigen, weil das einfachste Modell in eine Zeile passt.</p>
+<dl class="terms">
+<div class="st-mech"><dt>GNSS</dt><dd>Satellitennavigation wie GPS. Feste Stationen liefern alle drei Komponenten der Bewegung, auf wenige Millimeter genau, aber nur an einzelnen Punkten.</dd></div>
+<div class="st-mech"><dt>InSAR</dt><dd>Radarsatelliten vergleichen die Phase zweier Aufnahmen. Das ergibt eine flächige Karte, aber nur die Bewegung entlang der Blickrichtung. Bei einem steil blickenden Satelliten zählt Hebung darin zum Beispiel mit dem Faktor 0,92, Ost-West-Bewegung mit 0,38, Nord-Süd mit 0,08. Bei flacherem Blick wächst der Ost-West-Anteil.</dd></div>
+</dl>
+</div></section>
+
+<section><div class="in">
+<h2>Das Mogi-Modell: eine Kugel im Gummi</h2>
+<p>Der japanische Geophysiker Kiyoo Mogi wandte 1958 eine Lösung der Elastizitätstheorie auf Vulkane an. Die Kruste ist darin ein gleichförmiger, elastischer Halbraum mit ebener Oberfläche. Das Magma ist eine kleine Kugel, die sich gleichmäßig ausdehnt. Für Hebung <i>w</i> und Verschiebung nach außen <i>u</i> gilt:</p>
+<div class="card">
+<div class="formula"><i>w</i> = <span class="fr"><span>(1 − <i>ν</i>) Δ<i>V</i></span><span>π</span></span> · <span class="fr"><span><i>d</i></span><span>(<i>r</i>² + <i>d</i>²)<sup style="font-size:.65em">3/2</sup></span></span></div>
+<div class="formula"><i>u</i> = <span class="fr"><span>(1 − <i>ν</i>) Δ<i>V</i></span><span>π</span></span> · <span class="fr"><span><i>r</i></span><span>(<i>r</i>² + <i>d</i>²)<sup style="font-size:.65em">3/2</sup></span></span></div>
+<dl class="sym"><dt>r</dt><dd>waagerechter Abstand vom Punkt über der Quelle</dd><dt>d</dt><dd>Tiefe des Kugelmittelpunkts</dd><dt>ΔV</dt><dd>Volumenänderung der Kammer</dd><dt>ν</dt><dd>Querkontraktionszahl des Gesteins (ohne Einheit), meist mit 0,25 angesetzt</dd></dl>
+</div>
+<p>Die Formel trennt zwei Dinge sauber. ΔV steht nur als Faktor davor: Es macht den Buckel höher, ändert aber nicht seine Form. Die Tiefe steckt in der Form: Je tiefer die Quelle, desto breiter und flacher der Buckel. Probier beide Regler aus. Die graue Linie bleibt als Vergleich beim Startwert stehen.</p>
+<div class="card">
+<figure><svg id="lab1" viewBox="0 0 360 330" role="img" aria-label="Hebung und waagerechte Verschiebung über dem Abstand, darunter die Quelle in ihrer Tiefe"></svg></figure>
+<div class="key"><span><svg viewBox="0 0 30 10"><path d="M0 5h30" stroke="#2a9d8f" stroke-width="3.5"/></svg>Hebung</span><span><svg viewBox="0 0 30 10"><path d="M0 5h30" stroke="#e0694a" stroke-width="3.5" stroke-dasharray="7 4"/></svg>Verschiebung nach außen</span></div>
+<label for="d1"><span>Tiefe der Quelle <output id="od"></output></span><input type="range" id="d1" min="3" max="8" step="0.1" value="4"></label>
+<label for="v1"><span>Volumenänderung <output id="ov"></output></span><input type="range" id="v1" min="2" max="10" step="0.1" value="6.7"></label>
+<div class="read" aria-live="polite"><div><b id="r1"></b><span>größte Hebung</span></div><div><b id="r2"></b><span>Abstand, bei dem die Hebung halbiert ist</span></div><div><b id="r3"></b><span>größte Verschiebung nach außen</span></div></div>
+<p class="cap" style="margin:0">1 Million Kubikmeter (Mio. m³) ist ein Würfel mit 100 m Kante. Untere Bildhälfte maßstäblich, die Verschiebungen darüber sind stark überhöht.</p>
+</div>
+<p>Zwei Zahlen bleiben immer gleich, egal wo die Regler stehen. Auf die halbe Höhe fällt der Buckel stets bei etwa <strong>0,77 · Tiefe</strong>. Und die größte Verschiebung nach außen beträgt stets rund <strong>38 %</strong> der größten Hebung. Aus der Breite folgt also die Tiefe, dann aus der Höhe das Volumen. Das klingt nach einem gelösten Problem. Es folgen vier Gründe, warum es keines ist.</p>
+</div></section>
+
+<section><div class="in">
+<h2>Grenze 1: Druck und Größe verschmelzen</h2>
+<p>Für die Gefahr zählt der Überdruck in der Kammer, denn er kann das Gestein aufbrechen. In der Formel kommt er aber nur versteckt vor:</p>
+<div class="card"><div class="formula">Δ<i>V</i> ≈ π <i>a</i>³ · <span class="fr"><span>Δ<i>P</i></span><span><i>G</i></span></span></div>
+<dl class="sym"><dt>a</dt><dd>Radius der Kammer</dd><dt>ΔP</dt><dd>Druckänderung, in Megapascal (1 MPa ist etwa der zehnfache Luftdruck)</dd><dt>G</dt><dd>Schubmodul: wie sehr sich das Gestein gegen Verformung sperrt, in Gigapascal (1 GPa = 1.000 MPa)</dd></dl></div>
+<p>Die Oberfläche kennt nur das Produkt <i>a</i>³ΔP/G. Eine kleine Kammer unter hohem Druck und eine große unter niedrigem erzeugen dasselbe Bild. Verdoppelst du den Radius, genügt ein Achtel des Drucks. Bessere Messgeräte helfen dagegen nicht, solange die Kammer klein gegen ihre Tiefe ist. Das ist eine <strong>strukturelle</strong> Mehrdeutigkeit. Auflösen kann sie nur Information von außen, etwa die Kammergröße aus Erdbebenwellen.</p>
+</div></section>
+
+<section class="dark"><div class="in">
+<h2>Grenze 2: Die falsche Form passt fast genauso gut</h2>
+<p>Magma sammelt sich nicht nur in Kugeln. Häufig dringt es als flache Schicht zwischen Gesteinslagen, als <strong>Lagergang</strong> (englisch: sill). Auch dafür gibt es eine einfache Punktlösung. Unten siehst du künstliche Messdaten mit realistischem Rauschen, erzeugt mit einer Kugel in 4,0 km Tiefe. Darüber liegen zwei Modelle: die richtige Kugel und ein Lagergang in 5,8 km Tiefe.</p>
+<div class="card">
+<div class="row" id="comp"><button class="st-btn" aria-pressed="true" data-c="0">Nur Hebung</button><button class="st-btn" aria-pressed="false" data-c="1">Nur Verschiebung nach außen</button></div>
+<figure><svg id="lab2" viewBox="0 0 360 250" role="img" aria-label="Messpunkte und zwei Modellkurven"></svg></figure>
+<div class="key"><span><svg viewBox="0 0 30 10"><path d="M0 5h30" stroke="#fff" stroke-width="3"/></svg>Kugel, 4,0 km, 6,7 Mio. m³</span><span><svg viewBox="0 0 30 10"><path d="M0 5h30" stroke="#f2b422" stroke-width="3" stroke-dasharray="7 4"/></svg>Lagergang, 5,8 km, 6,8 Mio. m³</span></div>
+<p id="lab2t" aria-live="polite"></p>
+</div>
+<p>Die Hebung allein lässt beide Modelle zu, obwohl sie sich in der Tiefe um fast die Hälfte unterscheiden. Die waagerechte Bewegung trennt sie: Beim kleinen Lagergang erreicht sie nur rund 29 % der größten Hebung, bei der Kugel 38 %. Yuri Fialko und Kollegen zeigten das 2001 systematisch für kreisrunde, unter Druck stehende Risse. Sie warnen zugleich, dass ein Unterschied dieser Größe in echten Daten schwer aufzulösen sein kann.</p>
+<p>Für die Praxis folgt daraus: Eine einzelne InSAR-Blickrichtung vermischt Hebung und waagerechte Bewegung, bei steilem Blick mit großem Übergewicht der Hebung. Zwei Blickrichtungen oder GNSS-Stationen machen die Form der Quelle viel besser prüfbar. Anders als bei Grenze 1 ist diese Mehrdeutigkeit <strong>praktisch</strong>, nicht strukturell: Ohne Rauschen wären auch die Hebungskurven unterscheidbar.</p>
+</div></section>
+
+<section><div class="in">
+<h2>Ein echter Fall: derselbe Vulkan, zwei Tiefen</h2>
+<p>In der Aira-Caldera in Südjapan liegt der Sakurajima. Eine Caldera ist ein Einbruchskessel über einer Magmakammer. Beim großen Ausbruch von 1914 sank der Boden dort um etwa einen Meter, seither hebt er sich wieder und nähert sich dem alten Stand. Für die Jahre 1996 bis 2007 gibt es zwei Auswertungen:</p>
+<div class="card"><table>
+<thead><tr><th>Modell</th><th>Mogi-Kugel</th><th>Computermodell, 2016</th></tr></thead>
+<tbody>
+<tr><th>Gestein</th><td>überall gleich, elastisch</td><td>ungleichmäßig, mit Relief</td></tr>
+<tr><th>Daten</th><td>waagerecht</td><td>waagerecht und senkrecht</td></tr>
+<tr><th>Form</th><td>Kugel</td><td>abgeflacht</td></tr>
+<tr><th>Tiefe</th><td>etwa 11 km</td><td>etwa 13 km</td></tr>
+<tr><th>Volumen</th><td>90 Mio. m³</td><td>120 Mio. m³, mit zähfließender Kruste 138 Mio. m³</td></tr>
+</tbody></table></div>
+<p>Das zweite Modell verlangt ein Drittel mehr Volumen, mit zähfließender Kruste rund 50 % mehr. James Hickey und Kollegen schreiben den Unterschied in der Lage vor allem dem ungleichmäßigen Untergrund zu. Ein sauberes Experiment ist der Vergleich aber nicht, weil sich auch Daten und Form unterscheiden.</p>
+<p>Aus dem gespeicherten und dem in dieser Zeit ausgebrochenen Magma leiten sie einen Zustrom von etwa 0,014 km³ pro Jahr ab. Bei diesem Tempo dauert es rund 130 Jahre, bis wieder so viel Magma beisammen ist wie für den Ausbruch von 1914. Das ist eine <strong>Bilanz, keine Vorhersage</strong>: Sie setzt einen gleichmäßigen Zustrom voraus. Die Autoren betonen selbst, dass andere Modelle ähnlich gut passen könnten.</p>
+</div></section>
+
+<section><div class="in">
+<h2>Grenze 3: ΔV ist nicht das Magmavolumen</h2>
+<p>ΔV beschreibt, wie sich der <em>Hohlraum</em> ändert. Wie viel Magma fließt, ist eine andere Größe, denn Magma lässt sich zusammendrücken, besonders wenn es Gasblasen enthält. Strömt etwas aus der Kammer, sinkt der Druck, und das verbliebene Magma dehnt sich aus. Es füllt einen Teil der Lücke. Der Boden sinkt dann weniger, als der Abfluss erwarten ließe.</p>
+<div class="card"><div class="formula" style="font-size:clamp(14px,3.9vw,22px)"><i>r</i><sub>V</sub> = <span class="fr"><span>abgeflossenes Magma</span><span>Schrumpfung der Kammer</span></span> = 1 + <span class="fr"><span>4 <i>G</i> <i>β</i></span><span>3</span></span></div>
+<dl class="sym"><dt>β</dt><dd>Kompressibilität des Magmas: um welchen Bruchteil sein Volumen je Druckeinheit abnimmt</dd></dl>
+<p class="cap" style="margin:0">Gilt für eine Kugelkammer, konstantes β, kleine Druckänderungen und eine Intrusion in gleicher Tiefe (Rivalta und Segall, 2008).</p></div>
+<p>Schon für gasarmes Magma ergibt das Werte zwischen etwa 1,2 und 7,7. Mit viel Gas wird es noch mehr. In der Natur sieht man das: Beim Aufreißen eines Gangs in der äthiopischen Afar-Region 2005 füllten etwa 2,5 km³ Magma den Riss, die beobachteten Kammern schrumpften aber nur um rund 0,5 km³. Am Kīlauea auf Hawaii lag das Verhältnis 1997 bei 3,8 ± 0,8. Die scheinbar fehlende Quelle muss also nicht existieren. Der Effekt hängt an der Form: In sehr flachen Kammern ist er viel kleiner.</p>
+</div></section>
+
+<section><div class="in">
+<h2>Grenze 4: Es muss kein Magma sein</h2>
+<p>Das Modell kennt nur eine Druckquelle. Ob darin Magma, heißes Wasser oder Gas steckt, sagt die Verformung nicht. Das ist an den Phlegräischen Feldern bei Neapel ein offener Streit. Der Boden hob sich dort 1982 bis 1984 um etwa 1,8 m, ohne Ausbruch. Der letzte Ausbruch war 1538.</p>
+<p>Zur heutigen Hebung gibt es verschiedene Lesarten. Eine Arbeit in <em>Science Advances</em> erklärte 2025 die Unruhe vor allem mit Wasser und Dampf, die sich unter einer dichten Gesteinsdecke stauen. Andere Teams sehen aufsteigendes Magma. Eine dieser Deutungen geriet noch aus einem anderen Grund in die Kritik: Antonella Amoruso und Kollegen fanden 2025, dass ein verwendeter InSAR-Datensatz um bis zu etwa 6 cm pro Jahr von GPS-Messungen abwich. Nach ihrer Analyse liegt die Quelle nahezu still, der vermeintliche Aufstieg wäre dann eine Folge fehlerhafter Daten. Für heißes Wasser als Ursache spricht das allein noch nicht.</p>
+<p>Die Verformung allein trennt die Hypothesen nicht, andere Messgrößen helfen weiter. Schweremessungen reagieren auf Masse und grenzen so die Dichte der Quelle ein, denn Magma ist dichter als Wasser oder Dampf. Auch das austretende Gas liefert Hinweise: Den Anstieg des Schwefels an den Phlegräischen Feldern seit 2018 führen Stefano Caliro und Kollegen vor allem auf entgasendes Magma in mindestens 6 km Tiefe zurück. Eindeutig ist keine dieser Messungen für sich.</p>
+</div></section>
+
+<section><div class="in">
+<h2>Sagt Hebung einen Ausbruch voraus?</h2>
+<p>Juliet Biggs und Kollegen werteten 2014 198 Vulkane aus, die Radarsatelliten 18 Jahre lang systematisch beobachtet hatten. Jeder Punkt ist ein Vulkan, rot gefüllt heißt: im selben Zeitraum ausgebrochen.</p>
+<div class="card"><div class="duo">
+<div><h3>Verformt: 54<small>25 ausgebrochen, also 46 %</small></h3><div class="dots" id="da" style="margin-top:12px" role="img" aria-label="54 Punkte, 25 davon rot"></div></div>
+<div><h3>Nicht verformt: 144<small>9 ausgebrochen, also 6 %</small></h3><div class="dots" id="db" style="margin-top:12px" role="img" aria-label="144 Punkte, 9 davon rot"></div></div>
+</div></div>
+<p>Verformung ist also ein starkes Indiz: Von allen 198 brachen 17 % aus, von den verformten 46 %. Trotzdem brach gut die Hälfte der verformten Vulkane in dieser Zeit nicht aus. Nützlicher ist oft die Gegenrichtung. Blieb der Boden ruhig, blieb es in 94 % der Fälle auch der Vulkan.</p>
+<p>Zwei Einschränkungen gehören dazu. Die Tabelle zählt Verformung <em>vor, während und nach</em> einem Ausbruch zusammen. Nimmt man nur die Fälle mit Verformung davor, sinken die 46 % auf 31 %. Wegen der kleinen Fallzahl liegt dieser Wert noch im statistischen Unsicherheitsbereich der 46 %. Und sie sagt nichts über den Zeitpunkt: 18 Jahre sind kein Warnfenster.</p>
+</div></section>
+
+<section class="dark"><div class="in">
+<h2>Mitdenken: Was darfst du schließen?</h2>
+<p>Drei Lagen, wie sie in einem Observatorium vorkommen könnten. Tippe an, was du für richtig hältst, die Auflösung kommt sofort.</p>
+<div id="quiz" class="in" style="margin:0;width:100%"></div>
+</div></section>
+
+<section><div class="in">
+<h2>Zum Anwenden: vier Fragen an jedes inverse Problem</h2>
+<p>Die Grenzen am Vulkan sind keine Besonderheit der Geologie. Dieselben Fragen helfen, wenn jemand aus Hauttemperaturen auf einen Entzündungsherd schließt oder aus Schwingungen auf einen Lagerschaden.</p>
+<ol class="q4">
+<li class="card"><b>1. Welche Kombinationen stehen in der Formel?</b><span>Treten zwei Größen nur als Produkt auf, trennt keine Messung dieser Art sie. Am Vulkan: Druck und Kammergröße.</span></li>
+<li class="card"><b>2. Welches andere Modell passt genauso gut?</b><span>Ein guter Fit belegt nur, dass das Modell möglich ist. Suche die Messgröße, bei der sich die Kandidaten widersprechen. Am Vulkan: die waagerechte Bewegung.</span></li>
+<li class="card"><b>3. Was bedeutet der Parameter physikalisch?</b><span>Der Name täuscht leicht. ΔV ist die Änderung des Hohlraums, nicht die Magmamenge, und die Quelle ist nicht zwingend Magma.</span></li>
+<li class="card"><b>4. Wie oft folgt das Ereignis wirklich?</b><span>Auch eine richtig bestimmte Quelle ist noch keine Vorhersage. Dafür brauchst du die Häufigkeiten mit und ohne Signal.</span></li>
+</ol>
+</div></section>
+
+<section><div class="in">
+<p class="eyebrow" style="color:var(--muted)">Zum Mitnehmen</p>
+<p class="take">Ein guter Fit zeigt, was unter dem Vulkan sein könnte. Wissen entsteht erst durch die Messung, an der die Alternativen scheitern.</p>
+</div></section>
+
+<footer><div class="in">
+<p><strong>Quellen und Prüfstand.</strong> Ein zweiter, unabhängiger Durchgang hat die zentralen Aussagen an den geöffneten Quellen geprüft und die Rechnungen nachvollzogen. Vereinfacht sind beide Quellmodelle (Punktquellen in gleichförmigem Gestein), die Messdaten der zweiten Simulation sind künstlich. Die ältere Aira-Auswertung ist nach Hickey et al. wiedergegeben, die kritisierte Magma-Deutung an den Phlegräischen Feldern nach Amoruso et al.</p>
+<ul>
+<li>Biggs, J. et al. (2014): Global link between deformation and volcanic eruption quantified by satellite imagery. Nature Communications 5, 3471. doi:10.1038/ncomms4471</li>
+<li>Hickey, J. et al. (2016): Thermomechanical controls on magma supply and volcanic deformation: application to Aira caldera, Japan. Scientific Reports 6, 32691. doi:10.1038/srep32691</li>
+<li>Rivalta, E. und Segall, P. (2008): Magma compressibility and the missing source for some dike intrusions. Geophysical Research Letters 35, L04306. doi:10.1029/2007GL032521</li>
+<li>Fialko, Y., Khazan, Y. und Simons, M. (2001): Deformation due to a pressurized horizontal circular crack in an elastic half-space, with applications to volcano geodesy. Geophysical Journal International 146, 181–190</li>
+<li>Okada, Y. (1985): Surface deformation due to shear and tensile faults in a half-space. Bulletin of the Seismological Society of America 75, 1135–1154 (Punktlösung für den Lagergang)</li>
+<li>Sigmundsson, F. et al. (2020): Unexpected large eruptions from buoyant magma bodies within viscoelastic crust. Nature Communications 11, 2403. doi:10.1038/s41467-020-16054-6 (flache Kammern)</li>
+<li>Vanorio, T. et al. (2025): The recurrence of geophysical manifestations at the Campi Flegrei caldera. Science Advances. doi:10.1126/sciadv.adt2067</li>
+<li>Amoruso, A., Marzocchi, W. und Crescentini, L. (2025): Inaccurate DInSAR Time Series Underlie the Purported Evidence of a Recent, Rapid Ascent of a Magmatic Body in the Campi Flegrei Caldera (Italy). Remote Sensing 17(22), 3777. doi:10.3390/rs17223777</li>
+<li>Battaglia, M. et al. (2008): 4D volcano gravimetry. Geophysics 73(6), WA3–WA18. doi:10.1190/1.2977792</li>
+<li>Caliro, S. et al. (2025): Escalation of caldera unrest indicated by increasing emission of isotopically light sulfur. Nature Geoscience 18, 167–174. doi:10.1038/s41561-024-01632-w (nur Repositoriumsseite mit Abstract gelesen)</li>
+<li>University of South Florida, Geoscience Community Codes: Deformation due to a buried point-like pressure source (Mogi-Gleichungen)</li>
+<li>Wright, T. (2013): Kursfolien zur Modellierung von InSAR-Daten, ESA Land Training Course (Blickrichtungsfaktoren)</li>
+</ul>
+</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),de=(x,n=0)=>x.toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n});
+// d in km, V in Mio. m³, r in km, Ergebnis in mm
+const mogi=(d,V,r)=>{const k=750*V/Math.PI/(r*r+d*d)**1.5;return[k*d,k*Math.abs(r)]};
+const sill=(d,V,r)=>{const k=1500*V/Math.PI*d*d/(r*r+d*d)**2.5;return[k*d,k*Math.abs(r)]};
+const path=(f,a,b,X,Y,n=120)=>{let s='';for(let i=0;i<=n;i++){const r=a+(b-a)*i/n;s+=(i?'L':'M')+X(r).toFixed(1)+' '+Y(f(r)).toFixed(1)}return s};
+
+// Titelbild
+{const X=r=>280+r*24,W=r=>mogi(4,6.7,r)[0]*.72,g=170;let a='';
+for(let r=-10;r<=10;r+=2){const[w,u]=mogi(4,6.7,r),x=X(r),y=g-W(r),dx=Math.sign(r)*u*.8,dy=-w*.8,L=Math.hypot(dx,dy);if(L<6)continue;const ux=dx/L,uy=dy/L,ex=x+dx,ey=y-6+dy;
+a+=`<path d="M${x} ${y-6}L${ex-ux*7} ${ey-uy*7}" stroke="#f2b422" stroke-width="3.5" stroke-linecap="round"/><path d="M${ex} ${ey}L${ex-ux*10-uy*5.5} ${ey-uy*10+ux*5.5}L${ex-ux*10+uy*5.5} ${ey-uy*10-ux*5.5}Z" fill="#f2b422"/>`}
+const top=path(W,-11.7,11.7,X,v=>g-v);
+let str='';[30,64,100,140].forEach((o,i)=>{str+=`<path d="${path(r=>W(r)*(1-.12*(i+1)),-11.7,11.7,X,v=>g+o-v)}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/>`});
+$('#hero').innerHTML=`<defs><radialGradient id="mg"><stop offset="0" stop-color="#f2b422"/><stop offset=".55" stop-color="#e0694a"/><stop offset="1" stop-color="#b8392f"/></radialGradient><radialGradient id="gl"><stop offset="0" stop-color="#e0694a" stop-opacity=".55"/><stop offset="1" stop-color="#e0694a" stop-opacity="0"/></radialGradient></defs>
+<path d="${top}V360H0Z" fill="#1f7a6f"/>${str}<path d="${top}" fill="none" stroke="#fff" stroke-width="3"/><path d="M0 ${g}H560" stroke="rgba(255,255,255,.6)" stroke-width="1.500" stroke-dasharray="5 5"/>
+<circle cx="280" cy="${g+110}" r="78" fill="url(#gl)"/><circle cx="280" cy="${g+110}" r="27" fill="url(#mg)"/>${a}
+<text x="322" y="${g+115}" font-size="17" font-weight="600" fill="#fff">Druckquelle</text><text x="12" y="${g+24}" font-size="15" fill="rgba(255,255,255,.85)">Boden vorher</text>`}
+
+// Simulation 1
+const X1=r=>180+r*11.6,Y0=160,Y1=v=>Y0-v*.5;
+const lab1=()=>{const d=+$('#d1').value,V=+$('#v1').value,m=mogi(d,V,0)[0];
+$('#od').textContent=de(d,1)+' km';$('#ov').textContent=de(V,1)+' Mio. m³';
+$('#r1').textContent=de(m)+' mm';$('#r2').textContent=de(.7664*d,1)+' km';$('#r3').textContent=de(m*.3849)+' mm';
+let s='';for(const v of[0,100,200])s+=`<path d="M32 ${Y1(v)}H352" stroke="var(--line)"/><text x="28" y="${Y1(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${v}</text>`;
+s+=`<text x="2" y="14" font-size="12" fill="var(--muted)">Millimeter</text><rect x="6" y="${Y0+24}" width="348" height="140" rx="8" fill="var(--chip)"/><path d="M6 ${Y0+24}H354" stroke="var(--ink)" stroke-width="2.5"/>`;
+for(const r of[-10,-5,0,5,10])s+=`<text x="${X1(r)}" y="${Y0+17}" text-anchor="middle" font-size="12" fill="var(--muted)">${Math.abs(r)}${r==10?' km':''}</text>`;
+s+=`<path d="${path(r=>mogi(4,6.7,r)[0],-12.6,14.8,X1,Y1)}" fill="none" stroke="var(--muted)" stroke-width="1.5" opacity=".7"/>
+<path d="${path(r=>mogi(d,V,r)[1],-12.6,14.8,X1,Y1)}" fill="none" stroke="#e0694a" stroke-width="3" stroke-dasharray="7 4"/>
+<path d="${path(r=>mogi(d,V,r)[0],-12.6,14.8,X1,Y1)}" fill="none" stroke="#2a9d8f" stroke-width="3.5"/>`;
+const cy=Y0+24+d*11.6,R=5+V*.9;s+=`<path d="M180 ${Y0+26}V${cy}" stroke="var(--muted)" stroke-dasharray="3 4"/><circle cx="180" cy="${cy}" r="${R}" fill="#b8392f"/><text x="${188+R}" y="${cy+5}" font-size="13" font-weight="600" fill="var(--ink)">Quelle, ${de(d,1)} km tief</text>`;
+$('#lab1').innerHTML=s};
+lab1();$('#d1').oninput=$('#v1').oninput=lab1;
+
+// Simulation 2: Rauschen fest, Streuung 3 mm senkrecht, 1 mm waagerecht
+const N=[[.4,-.7,1.1,-.2,-1.0,.8,.3,-1.2,.6,.1,-.5,.9,-.4],[-.6,.5,-.1,1.0,-.8,.2,-1.1,.7,.4,-.3,.9,-.5,.1]];
+const lab2=c=>{const mx=c?45:110,X=r=>38+r*26,Y=v=>205-v*185/mx,sg=c?1:3;let s='';
+for(const v of c?[0,10,20,30,40]:[0,25,50,75,100])s+=`<path d="M38 ${Y(v)}H352" stroke="rgba(255,255,255,.16)"/><text x="32" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="rgba(255,255,255,.75)">${v}</text>`;
+for(const r of[0,3,6,9,12])s+=`<text x="${X(r)}" y="224" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.75)">${r}</text>`;
+s+=`<text x="195" y="244" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.75)">Abstand in km</text><text x="2" y="12" font-size="12" fill="rgba(255,255,255,.75)">${c?'nach außen':'Hebung'} in mm</text>
+<path d="${path(r=>mogi(4,6.702,r)[c],0,12,X,Y)}" fill="none" stroke="#fff" stroke-width="2.500"/><path d="${path(r=>sill(5.779,6.805,r)[c],0,12,X,Y)}" fill="none" stroke="#f2b422" stroke-width="3" stroke-dasharray="7 4"/>`;
+N[c].forEach((n,i)=>{const v=mogi(4,6.702,i)[c]+n*sg,x=X(i);s+=`<path d="M${x} ${Y(v-sg)}V${Y(v+sg)}" stroke="#6fd0c4" stroke-width="2"/><circle cx="${x}" cy="${Y(v)}" r="4" fill="#6fd0c4"/>`});
+$('#lab2').innerHTML=s;$('#lab2t').innerHTML=c?'<strong>Trennung möglich.</strong> Die Punkte folgen der Kugel. Der Lagergang bleibt bis zu 11 mm darunter, bei einer Messunsicherheit von 1 mm.':'<strong>Keine Trennung.</strong> Die Kurven liegen höchstens 3 mm auseinander, so viel wie die angenommene Messunsicherheit.'};
+lab2(0);
+const press=b=>{for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b)};
+$('#comp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(b);lab2(+b.dataset.c)});
+
+for(const[id,n,k]of[['#da',54,25],['#db',144,9]])$(id).innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<k?'e':''}"></i>`).join('');
+
+const Q=[
+['Der Buckel wächst','Ein Vulkan hebt sich seit zwei Jahren immer weiter. Teilst du jede Jahreskarte durch ihre größte Hebung, liegen alle Kurven übereinander.',['Die Quelle steigt auf','Die Quelle bleibt in gleicher Tiefe und dehnt sich weiter aus','Der Druck steigt, die Kammer bleibt gleich groß'],1,'Die Tiefe steckt in der Form, und die Form ändert sich nicht. Ein Aufstieg würde den Buckel schmaler machen. Ob mehr Druck oder eine größere Kammer dahintersteckt, bleibt offen, denn beides steht nur gemeinsam in ΔV. Streng genommen gilt der Schluss nur, solange auch die Form der Quelle gleich bleibt.'],
+['Mehr Lava als erwartet','Bei einem Ausbruch schrumpft die Kammer laut Modell um 20 Mio. m³. Vermessen werden 60 Mio. m³ Lava, Blasen und Risse schon herausgerechnet.',['Es muss eine zweite, übersehene Kammer geben','Das Modell ist widerlegt','Kein Widerspruch, eine Kammer kann genügen'],2,'Ein Verhältnis von 3 liegt mitten im Bereich, den schon gasarmes Magma erwarten lässt: Das verbliebene Magma dehnt sich aus und verdeckt einen Teil des Abflusses. Eine zweite Kammer oder Nachschub aus der Tiefe sind damit nicht ausgeschlossen, nur nicht nötig. Das gilt, solange die Kammer nicht sehr flach ist.'],
+['Das passende Modell','Ein Team hat eine einzige InSAR-Blickrichtung. Eine Kugel in 4 km Tiefe passt hervorragend. Welche zusätzliche Messung prüft das am besten?',['Weitere Aufnahmen aus derselben Richtung','GNSS-Stationen oder eine zweite Blickrichtung','Eine höhere Auflösung der Karte'],1,'Aus einer Richtung siehst du vor allem Hebung, vermischt mit etwas waagerechter Bewegung. Ein tieferer Lagergang kann ein sehr ähnliches Bild erzeugen. Mehr Daten derselben Art senken das Rauschen, liefern aber keine neue Richtung. Die waagerechte Bewegung greift genau dort an, wo sich die Modelle unterscheiden.']];
+$('#quiz').innerHTML=Q.map((q,k)=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]}</p><div class="col">${q[2].map((o,j)=>`<button class="st-btn" aria-pressed="false" data-q="${k}" data-j="${j}">${o}</button>`).join('')}</div><div id="a${k}" aria-live="polite"></div></div>`).join('');
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(b);const q=Q[b.dataset.q],ok=+b.dataset.j===q[3];$('#a'+b.dataset.q).innerHTML=`<div class="ans"><b>${ok?'Genau':'Eher nicht. Besser: '+q[2][q[3]]}</b><p>${q[4]}</p></div>`});
+}
+</script>
+</body></html>
