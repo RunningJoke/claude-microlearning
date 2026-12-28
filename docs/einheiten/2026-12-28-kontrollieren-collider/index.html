@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Wann Kontrollieren in die Irre führt</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../assets/schriften.css">
+<style>
+/* Tokens aus dem Designsystem Spieltisch */
+:root,[data-theme="light"]{color-scheme:light;--bg:#eef1f4;--surface:#ffffff;--ink:#15202a;--muted:#586572;--line:#d9e0e7;--chip:#e4e9ee;--accent:#f2b422;--accent-ink:#15202a;--focus:#2b6fd6;--c-quick:#2a9d8f;--c-coop:#3f74cf;--c-conflict:#b8392f;--c-duo:#e0694a;--stage:#0d1318;--on-glass:#ffffff;--d-base:#090c0f;--d-fill:rgba(255,255,255,.07);--d-line:rgba(255,255,255,.13);--d-text:rgba(255,255,255,.92);--d-soft:rgba(255,255,255,.70)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e151b;--surface:#17212a;--ink:#e7edf2;--muted:#9babb8;--line:#273440;--chip:#22303b;--focus:#7fb0ff}}
+[data-theme="dark"]{color-scheme:dark;--bg:#0e151b;--surface:#17212a;--ink:#e7edf2;--muted:#9babb8;--line:#273440;--chip:#22303b;--focus:#7fb0ff}
+:root{--space-1:6px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--radius-md:12px;--radius-lg:16px;--radius-pill:999px;--ease-out:cubic-bezier(.2,.8,.2,1);--font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--font-body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--cat:var(--c-coop);--cat-text:#3f74cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+section,header,footer{padding:clamp(40px,7vw,72px) max(16px,env(safe-area-inset-left))}
+section+section:not(.dark){padding-top:0}.dark+section:not(.dark){padding-top:clamp(40px,7vw,72px)!important}
+.in{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-4)}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0;padding:0}
+h1{font:800 clamp(36px,8.5vw,64px)/1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+h1 mark{background:linear-gradient(transparent 70%,var(--accent) 70%,var(--accent) 94%,transparent 94%);color:inherit}
+h2{font:800 clamp(28px,6vw,44px)/1.05 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+h3{font:800 20px/1.2 var(--font-display)}
+p{max-width:62ch}.lead{font-size:clamp(18px,4.4vw,21px)}
+.eyebrow{font:600 12px/1.3 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--d-soft);display:flex;align-items:center;gap:var(--space-2)}
+.eyebrow svg{width:18px;height:18px;fill:var(--accent);flex:none}
+.dark{background:color-mix(in srgb,var(--c-coop) 30%,var(--d-base));color:var(--d-text)}
+header .in{max-width:1080px;display:grid;gap:var(--space-5);align-items:center}
+header .tx{display:flex;flex-direction:column;gap:var(--space-4)}
+@media(min-width:760px){header .in{grid-template-columns:1.1fr 1fr}}
+svg{display:block;width:100%;height:auto}svg text{font-family:var(--font-body)}
+.facts{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none}
+.st-fact{font:500 13.5px/1.2 var(--font-body);padding:9px 13px;border-radius:var(--radius-pill);background:var(--d-fill);border:1px solid var(--d-line);color:var(--d-text)}
+figcaption,.cap{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:var(--space-2)}
+.dark figcaption,.dark .cap{color:var(--d-soft)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.dark .card{background:var(--d-fill);border-color:var(--d-line)}
+.terms{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.st-mech{padding:14px var(--space-4);border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.st-mech dt{font-weight:700}.st-mech dd{margin-top:var(--space-1);color:var(--muted);font-size:14.5px;line-height:1.5}
+.dark .st-mech{background:var(--d-fill);border-color:var(--d-line)}.dark .st-mech dd{color:var(--d-soft)}
+.st-btn{font:600 14px/1.2 var(--font-body);min-height:44px;padding:8px var(--space-4);border:0;cursor:pointer;border-radius:var(--radius-md);background:var(--chip);color:var(--ink);text-align:left}
+.dark .st-btn{background:var(--d-fill);color:var(--on-glass);border:1px solid var(--d-line)}
+.st-btn[aria-pressed=true]{background:var(--cat-text);color:#fff}
+.dark .st-btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-2)}.col{display:grid;gap:var(--space-2)}
+.ans{border-top:1px solid var(--line);padding-top:var(--space-3)}.dark .ans{border-color:var(--d-line)}
+.ans b:first-child{display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4}
+th,td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border:0;font-weight:600;color:var(--muted);font-size:13.5px}tbody th{font-weight:500}
+td{font-variant-numeric:tabular-nums}
+.bar{display:grid;gap:4px}.bar div{height:22px;border-radius:6px;background:var(--cat)}.bar.x div{background:var(--accent)}
+.bar span{font-size:14px;display:flex;justify-content:space-between;gap:var(--space-3)}.bar span b{white-space:nowrap;flex:none}
+.take{font:800 clamp(24px,5.4vw,36px)/1.15 var(--font-display);letter-spacing:-.01em;max-width:none;text-wrap:balance}
+footer{font-size:12.5px;line-height:1.5;color:var(--muted)}footer li{margin-bottom:var(--space-2)}footer ul{padding-left:18px}
+
+.formula{font:500 clamp(17px,4.6vw,22px)/1.5 "Cambria Math",Cambria,Georgia,serif;overflow-x:auto;white-space:nowrap;padding:4px 0}
+.formula i{font-style:italic}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .2em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em 2px}.fr>span:last-child{padding:2px .3em 0}
+.sym{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14.5px;line-height:1.45}.sym dt{font:italic 500 17px/1.3 Cambria,Georgia,serif}.sym dd{color:var(--muted)}
+label{font-size:14.5px;font-weight:600;display:grid;gap:2px}label span{display:flex;justify-content:space-between;gap:12px}
+input[type=range]{width:100%;height:44px;accent-color:var(--cat-text);margin:0}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}.read div{background:var(--chip);border-radius:var(--radius-md);padding:10px}.read b{display:block;font:800 19px/1.2 var(--font-display);font-variant-numeric:tabular-nums}.read span{font-size:13px;line-height:1.3;color:var(--muted);display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}.key span{display:inline-flex;align-items:center;gap:8px}.key svg{width:30px;height:10px;flex:none}
+.dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--muted)}.dots i.e{background:var(--c-conflict);border-color:var(--c-conflict)}
+.duo{display:grid;gap:var(--space-4);grid-template-columns:minmax(0,1fr)}@media(min-width:620px){.duo{grid-template-columns:54fr 144fr}}
+.duo h3 small{display:block;font:500 14px/1.4 var(--font-body);color:var(--muted);margin-top:4px}
+ol.q4{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-3)}ol.q4 b{display:block}
+header h1{overflow-wrap:break-word;hyphens:manual}
+.dark .read div{background:var(--d-fill)}.dark .read span{color:var(--d-soft)}
+.steps{margin:0;padding-left:22px;display:grid;gap:var(--space-3)}.steps li::marker{font-weight:700}
+.quiz h3{margin-bottom:0}
+.state{font:700 17px/1.35 var(--font-body)}
+.cmp{display:grid;gap:var(--space-3)}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14.5px}.hbar b{font-variant-numeric:tabular-nums}
+</style></head>
+<body>
+<header class="dark"><div class="in">
+<div class="tx">
+<p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 0-3.7 5.5C5.500 8.500 2 10 2 12c0 1.300 1.600 1.700 4.500 1.700C6 16.500 4 19 4 21c0 .7.5 1 1.200 1H10c.8 0 1.200-3.500 2-3.500s1.200 3.500 2 3.500h4.800c.7 0 1.200-.3 1.200-1 0-2-2-4.500-2.500-7.300 2.900 0 4.500-.4 4.500-1.700 0-2-3.500-3.500-6.300-4.500A4 4 0 0 0 12 2z"/></svg>Statistik · Epidemiologie</p>
+<h1>Wann macht <mark>Kontrollieren</mark> ein Ergebnis erst falsch?</h1>
+<p class="lead">Störgrößen rechnet man heraus, das lernt jeder. Bei manchen Variablen erzeugt genau das einen Zusammenhang, den es nicht gibt. Du lernst, sie an einem einfachen Pfeildiagramm zu erkennen, bevor du auswertest.</p>
+<ul class="facts"><li class="st-fact">etwa 17 Minuten</li><li class="st-fact">2 Simulationen, 3 Denkfragen</li><li class="st-fact">ohne Rechnen</li></ul>
+</div>
+<figure><svg id="hero" viewBox="0 0 560 360" role="img" aria-label="Punktwolke ohne Zusammenhang. Die ausgewählten Punkte oben rechts bilden für sich betrachtet einen fallenden Trend"></svg>
+<figcaption>Alle Punkte zusammen zeigen keinen Zusammenhang. Betrachtest du nur die gelben, entsteht ein fallender Trend.</figcaption></figure>
+</div></header>
+
+<section><div class="in">
+<h2>Schützt Rauchen kleine Babys?</h2>
+<p>Ein Forschungsteam um Sonia Hernández-Díaz wertete 2006 die Geburts- und Sterbedaten von rund 3 Millionen Kindern aus, die 1991 in den USA zur Welt kamen. Kinder von Raucherinnen wogen im Mittel etwa 3.145 g, die von Nichtraucherinnen 3.370 g. Dann teilte das Team nach Geburtsgewicht auf. Als niedrig gilt ein Gewicht unter 2.500 g.</p>
+<div class="card"><table>
+<thead><tr><th>Geburtsgewicht</th><th>Sterblichkeit im ersten Lebensjahr, Raucherinnen gegen Nichtraucherinnen</th></tr></thead>
+<tbody>
+<tr><th>2.500 g und mehr</th><td><b>1,80</b> (1,72 bis 1,88)</td></tr>
+<tr><th>unter 2.500 g</th><td><b>0,79</b> (0,76 bis 0,82)</td></tr>
+</tbody></table>
+<p class="cap" style="margin:0">Ratenverhältnis: 1 heißt gleich hoch, 1,80 heißt 80 % höher, 0,79 heißt 21 % niedriger. In Klammern das 95-%-Konfidenzintervall, also der Bereich der statistischen Unsicherheit. Alter, Bildung, Vorsorge und weitere Merkmale der Mütter sind bereits herausgerechnet.</p></div>
+<p>Bei den kleinen Kindern sieht Rauchen schützend aus. Zufall erklärt das bei diesen Datenmengen kaum. Ein Schutz durch Tabakrauch ist biologisch kaum plausibel. Das Muster heißt <strong>Geburtsgewichts-Paradox</strong>.</p>
+<p>Der entscheidende Verdacht richtet sich nicht gegen die Daten, sondern gegen den Schritt, der so vernünftig aussieht: das Aufteilen nach Geburtsgewicht.</p>
+</div></section>
+
+<section><div class="in">
+<h2>Drei Bausteine genügen</h2>
+<p>Zeichne deine Annahmen als Diagramm: Knoten sind Größen, ein Pfeil heißt „beeinflusst direkt“. Du kennst das von Signalflussplänen, nur dass hier keine Rückführung erlaubt ist. Fachleute nennen es <strong>DAG</strong> (englisch: directed acyclic graph, gerichteter Graph ohne Kreise).</p>
+<p>Jeder Weg zwischen zwei Größen besteht aus drei Grundformen. Entscheidend ist, was geschieht, wenn du die mittlere Größe <strong>kontrollierst</strong>. Damit ist alles gemeint, was sie festhält: als Kovariate in die Regression nehmen, nach ihr aufteilen oder nur Fälle mit einem bestimmten Wert ansehen. Probier alle sechs Fälle durch.</p>
+<div class="card">
+<div class="row" id="typ" role="group" aria-label="Baustein"><button class="st-btn" data-t="0" aria-pressed="true">Kette</button><button class="st-btn" data-t="1" aria-pressed="false">Gabel</button><button class="st-btn" data-t="2" aria-pressed="false">Collider</button></div>
+<figure><svg id="dag" viewBox="0 0 360 190" role="img" aria-label="Diagramm aus drei Knoten"></svg></figure>
+<div class="row"><button class="st-btn" id="ctl" aria-pressed="false">Mitte kontrollieren</button></div>
+<div aria-live="polite" class="col"><p class="state" id="dstate"></p><p id="dtext"></p></div>
+</div>
+<p>Kette und Gabel verhalten sich gleich: Der Weg ist offen, und Kontrollieren schließt ihn. Der <strong>Collider</strong>, die gemeinsame Wirkung, verhält sich genau umgekehrt. Hier ist der Weg von allein zu, und erst Kontrollieren öffnet ihn. Dasselbe gilt abgeschwächt, wenn du statt des Colliders eine seiner Folgen kontrollierst.</p>
+</div></section>
+
+<section class="dark"><div class="in">
+<h2>Der Trend, den die Auswahl erzeugt</h2>
+<p>Ein erfundenes Beispiel: Ein Fördertopf bewertet Anträge nach Originalität und Sorgfalt. In allen Anträgen zusammen sind beide völlig unabhängig. Gefördert wird, wer in der Summe am besten abschneidet. Die Förderung ist also ein Collider: Originalität → Förderung ← Sorgfalt.</p>
+<div class="card">
+<figure><svg id="sel" viewBox="0 0 360 330" role="img" aria-label="Streudiagramm Originalität gegen Sorgfalt mit markierten geförderten Anträgen"></svg></figure>
+<label for="q"><span>Geförderter Anteil <output id="oq"></output></span><input type="range" id="q" min="5" max="100" step="5" value="100"></label>
+<div class="read" style="grid-template-columns:1fr 1fr" aria-live="polite"><div><b id="ra">0,00</b><span>Korrelation in allen Anträgen</span></div><div><b id="rs"></b><span>Korrelation nur in den geförderten</span></div></div>
+<p class="cap" style="margin:0">Die Korrelation ist exakt für das Modell berechnet (zwei unabhängige Normalverteilungen, Auswahl nach der Summe). Die Punkte sind eine Stichprobe von 400 Anträgen.</p>
+</div>
+<p>Der Mechanismus: Ein geförderter Antrag mit wenig Originalität muss sehr sorgfältig sein, sonst wäre er nicht dabei. Wer nur Geförderte untersucht, könnte schließen, Originalität gehe auf Kosten der Sorgfalt. In Wahrheit hat keine der beiden Größen die andere beeinflusst.</p>
+<p>Joseph Berkson beschrieb den Effekt 1946 für Krankenhausdaten. David Sackett lieferte 1979 Zahlen dazu: In der Allgemeinbevölkerung hingen Atemwegs- und Bewegungsapparat-Erkrankungen praktisch nicht zusammen, mit einem Chancenverhältnis von 1,06 (1 heißt kein Zusammenhang). Unter denen, die in den sechs Monaten davor im Krankenhaus gewesen waren, lag es bei 4,06.</p>
+<p>Beachte das Vorzeichen: Dort entsteht ein <em>positiver</em> Zusammenhang, im Förderbeispiel ein negativer. Die Richtung hängt davon ab, wie die beiden Ursachen bei der Auswahl zusammenwirken. „Es wird schon in die sichere Richtung verzerren“ ist deshalb kein Argument.</p>
+</div></section>
+
+<section><div class="in">
+<h2>Zurück zu den Babys</h2>
+<p>Rauchen senkt das Geburtsgewicht. Das tun aber auch andere Ursachen, etwa Fehlbildungen oder Mangelernährung, und manche davon sind für das Kind weit gefährlicher. Nennen wir sie zusammen U, für „unbeobachtet“.</p>
+<div class="card"><figure><svg viewBox="0 0 360 190" role="img" aria-label="Rauchen zeigt auf Geburtsgewicht und auf Sterblichkeit. U zeigt auf Geburtsgewicht und auf Sterblichkeit. Das Geburtsgewicht ist eingerahmt, weil es kontrolliert wird">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<g fill="none" stroke="var(--ink)" stroke-width="2"><path d="M66 118L120 62" marker-end="url(#ah)"/><path d="M286 50L240 50" marker-end="url(#ah)"/><path d="M92 138L250 138" marker-end="url(#ah)"/><path d="M308 66L308 120" marker-end="url(#ah)"/></g>
+<rect x="106" y="30" width="132" height="38" rx="8" fill="var(--accent)" stroke="var(--ink)" stroke-width="2.5"/>
+<g font-size="14.5" font-weight="600" text-anchor="middle" fill="var(--ink)"><text x="172" y="54" fill="#15202a">Geburtsgewicht</text><text x="48" y="143">Rauchen</text><text x="304" y="143">Sterblichkeit</text><text x="306" y="55" font-size="17">U</text></g>
+<text x="180" y="180" text-anchor="middle" font-size="13" fill="var(--muted)">Gelb gerahmt: Diese Größe wird kontrolliert</text></svg></figure></div>
+<p>Das Geburtsgewicht ist ein Collider auf dem Weg Rauchen → Geburtsgewicht ← U → Sterblichkeit. Wer nur kleine Babys vergleicht, öffnet diesen Weg. In Worten: Raucht die Mutter, gibt es eine harmlosere Erklärung für das niedrige Gewicht. Raucht sie nicht, steckt häufiger etwas Schweres dahinter. Unter den kleinen Kindern von Nichtraucherinnen ist der Anteil schwer kranker deshalb höher. Die beiden Gruppen sind nicht mehr vergleichbar.</p>
+<p>Reicht das, um das Vorzeichen zu drehen? In diesem Modell erhöht Rauchen die Sterblichkeit <strong>jedes</strong> Kindes um den Faktor 1,4. Das Gewicht selbst hat gar keine Wirkung. Verschiebe nur, wie stark U das Gewicht senkt.</p>
+<div class="card">
+<figure><svg id="bw" viewBox="0 0 360 290" role="img" aria-label="Sterblichkeit über dem Geburtsgewicht für Kinder von Raucherinnen und Nichtraucherinnen"></svg></figure>
+<div class="key"><span><svg viewBox="0 0 30 10"><path d="M0 5h30" stroke="var(--cat)" stroke-width="3.5"/></svg>Nichtraucherinnen</span><span><svg viewBox="0 0 30 10"><path d="M0 5h30" stroke="var(--c-duo)" stroke-width="3.5" stroke-dasharray="7 4"/></svg>Raucherinnen</span></div>
+<label for="u"><span>U senkt das Gewicht um <output id="ou"></output></span><input type="range" id="u" min="0" max="1200" step="50" value="0"></label>
+<div class="read" aria-live="polite"><div><b id="b1"></b><span>Verhältnis unter 2.500 g</span></div><div><b id="b2"></b><span>Verhältnis ab 2.500 g</span></div><div><b id="b3"></b><span>Verhältnis ohne Aufteilen</span></div></div>
+<p id="bt" aria-live="polite"></p>
+<p class="cap" style="margin:0">Illustration, nicht an echte Daten angepasst. Annahmen: mittleres Gewicht 3.370 g und 3.145 g, Streuung 450 g, U bei 1 % der Kinder, Sterblichkeit 4 von 1.000 ohne U und 200 von 1.000 mit U.</p>
+</div>
+<p>Ohne Aufteilen bleibt der wahre Faktor 1,4 immer erhalten. Schon ein Einfluss von rund 550 g genügt hier, damit Rauchen bei den kleinen Kindern schützend aussieht. Und auch der Wert bei den schweren Kindern ist verzerrt, nur unauffälliger. Das ist die eigentliche Gefahr: Ohne absurdes Ergebnis fällt der Fehler niemandem auf.</p>
+</div></section>
+
+<section><div class="in">
+<h2>Die Regel für deine eigene Auswertung</h2>
+<p>Du willst wissen, wie stark X insgesamt auf Y wirkt. Judea Pearls <strong>Backdoor-Kriterium</strong> (Hintertür-Kriterium) sagt, welche Größen du dafür kontrollieren solltest. Stimmt dein Diagramm, reichen zwei Bedingungen aus:</p>
+<div class="card"><ol class="steps">
+<li><strong>Keine Folgen von X.</strong> Keine der kontrollierten Größen wird von X beeinflusst, auch nicht über Umwege.</li>
+<li><strong>Alle Hintertüren zu.</strong> Jeder Weg zwischen X und Y, der mit einem Pfeil <em>in X hinein</em> beginnt, ist blockiert.</li>
+</ol></div>
+<p>Praktisch gehst du so vor:</p>
+<ol class="steps">
+<li>Zeichne X, Y, deine möglichen Kovariaten und alle gemeinsamen Ursachen von je zwei dieser Größen, auch ungemessene.</li>
+<li>Frag bei jeder Kovariate: Kann X sie beeinflusst haben? Dann lass sie im Zweifel weg, wenn dich die Gesamtwirkung interessiert.</li>
+<li>Such die Hintertüren und schließ sie an einer Gabel oder Kette.</li>
+<li>Prüf, ob du dabei einen Collider geöffnet hast. Wenn ja, blockiere den neuen Weg an anderer Stelle.</li>
+<li>Behandle die <strong>Stichprobe</strong> wie eine Variable: Wovon hing ab, wer in den Daten gelandet ist?</li>
+</ol>
+<p>Zwei verbreitete Faustregeln versagen dabei:</p>
+<dl class="terms">
+<div class="st-mech"><dt>„Alles vor der Behandlung Gemessene darf rein“</dt><dd>Nicht immer. Hängt eine frühe Größe Z von zwei verborgenen Ursachen ab, eine wirkt auf X, die andere auf Y, dann ist Z ein Collider. Kontrollieren öffnet den Weg. Wegen der Form des Diagramms heißt das M-Bias. Oft ist er klein, ausgeschlossen ist er nicht.</dd></div>
+<div class="st-mech"><dt>„Alle Koeffizienten eines Modells lassen sich gleich lesen“</dt><dd>Nein. Das Modell ist für X gebaut. Die Koeffizienten der Kovariaten beschreiben oft nur einen Teil ihrer Wirkung oder sind selbst verzerrt. Daniel Westreich und Sander Greenland nannten das 2013 den „Table-2-Fehlschluss“, weil solche Werte in Fachartikeln typischerweise in Tabelle 2 stehen.</dd></div>
+</dl>
+</div></section>
+
+<section class="dark"><div class="in">
+<h2>Wenn die Stichprobe selbst der Collider ist</h2>
+<p>Niemand muss dafür etwas aktiv kontrollieren. Es genügt, dass nur bestimmte Fälle in den Daten landen. Ein gut dokumentiertes Beispiel stammt aus der frühen Pandemie, als vor allem ausgewählte Gruppen auf Covid-19 getestet wurden.</p>
+<p>Gareth Griffith und Kollegen untersuchten das 2020 an der UK Biobank, einer britischen Langzeitstudie. Von 486.967 Personen lagen damals für 1.410 Testdaten vor. Von 2.556 geprüften Merkmalen hingen <strong>811, also 32 %</strong>, statistisch damit zusammen, ob jemand überhaupt getestet wurde.</p>
+<p>Wer nur Getestete vergleicht, hält damit eine Größe fest, auf die Hunderte Merkmale einwirken können. Das Team zeigte in Rechnungen, dass so auch scheinbar schützende Effekte des Rauchens entstehen können, ohne dass es eine Wirkung gibt. Bewiesen ist damit nicht, dass die damaligen Befunde so zustande kamen. Es zeigt nur, dass die Daten allein es nicht ausschließen.</p>
+<h3>Was dann hilft</h3>
+<dl class="terms">
+<div class="st-mech"><dt>Gewichten</dt><dd>Fälle, die selten in die Stichprobe kommen, zählen mehr. Das setzt voraus, dass du die Auswahl gut genug modellieren kannst.</dd></div>
+<div class="st-mech"><dt>Negativkontrolle</dt><dd>Prüf einen Zusammenhang, den es nicht geben dürfte. Taucht er trotzdem auf, ist das ein Warnzeichen für Verzerrung.</dd></div>
+<div class="st-mech"><dt>Sensitivitätsanalyse</dt><dd>Rechne durch, wie stark die Auswahl wirken müsste, um dein Ergebnis allein zu erklären.</dd></div>
+</dl>
+</div></section>
+
+<section><div class="in">
+<h2>Drei Fälle zum Mitdenken</h2>
+<p>Kontrollieren oder nicht? Überleg kurz, welcher Baustein vorliegt, und tipp dann auf eine Antwort.</p>
+<div id="quiz" class="col" style="gap:var(--space-4)"></div>
+</div></section>
+
+<section><div class="in">
+<h2>Was offen bleibt</h2>
+<p><strong>Daten verraten die Struktur meist nicht.</strong> Miguel Hernán und Kollegen zeigten 2011, dass identische Zahlen je nach Diagramm unterschiedlich ausgewertet werden müssen. Ob eine Größe Gabel, Kette oder Collider ist, sagt dir das Fachwissen, nicht der p-Wert. Ist das Diagramm falsch, ist auch die Auswertung falsch.</p>
+<p><strong>Nicht jeder Collider richtet Schaden an.</strong> Sind die beteiligten Einflüsse schwach oder ist die verborgene Ursache auch in der ausgewählten Gruppe selten, bleibt die Verzerrung oft klein. Häuft sie sich dort, wie bei den kleinen Babys, kann auch eine insgesamt seltene Ursache viel ausmachen. In Simulationen von Brian Whitcomb und Kollegen zum Geburtsgewicht war sie bei schwachen Störgrößen klein. Starke konnten einen schädlichen Faktor schützend aussehen lassen.</p>
+<p><strong>Das Paradox ist erklärt, aber nicht bewiesen.</strong> Olga Basso und Allen Wilcox zeigten 2009, dass seltene, sehr gefährliche Ursachen die gekreuzten Kurven erzeugen können. Sie nennen ihr Modell ausdrücklich einen Machbarkeitsnachweis, keine vollständige Beschreibung der Wirklichkeit. Welche Ursachen hinter U stecken und wie viel sie ausmachen, ist damit nicht geklärt.</p>
+</div></section>
+
+<section class="dark"><div class="in">
+<p class="eyebrow">Zum Mitnehmen</p>
+<p class="take">Kontrolliere gemeinsame Ursachen, nie blind gemeinsame Wirkungen, und frag immer zuerst, wie die Fälle in deine Daten gekommen sind.</p>
+</div></section>
+
+<footer><div class="in"><ul id="src">
+<li>Hernández-Díaz S, Schisterman EF, Hernán MA (2006): The birth weight “paradox” uncovered? Am J Epidemiol 164(11), 1115–1120. doi:10.1093/aje/kwj275 (nur Zusammenfassung gelesen; Zahlen nach Wang, siehe unten)</li>
+<li>Wang J (2025): Causal Inference Methods and Case Studies, STAT 24630, Vorlesung 1, University of Chicago (Zahlen aus der Arbeit von 2006)</li>
+<li>Hernández-Díaz S, Wilcox AJ, Schisterman EF, Hernán MA (2008): From causal diagrams to birth weight-specific curves of infant mortality. doi:10.1007/s10654-007-9220-4</li>
+<li>Whitcomb BW, Schisterman EF, Perkins NJ, Platt RW (2009): Quantification of collider-stratification bias and the birthweight paradox. doi:10.1111/j.1365-3016.2009.01053.x</li>
+<li>Basso O, Wilcox AJ (2009): Intersecting birth weight-specific mortality curves: solving the riddle. doi:10.1093/aje/kwp024</li>
+<li>Cinelli C, Forney A, Pearl J (2024): A crash course in good and bad controls. Sociological Methods &amp; Research 53(3), 1071–1104 (als Bericht R-493 gelesen)</li>
+<li>Hernán MA, Clayton D, Keiding N (2011): The Simpson’s paradox unraveled. doi:10.1093/ije/dyr041</li>
+<li>Griffith GJ et al. (2020): Collider bias undermines our understanding of COVID-19 disease risk and severity. Nature Communications. PMC7665028</li>
+<li>Westreich D, Greenland S (2013): The Table 2 fallacy. doi:10.1093/aje/kws412</li>
+<li>Banack HR et al. (2024): Collider stratification bias II: magnitude of bias. doi:10.1093/aje/kwae255</li>
+<li>Catalogue of Bias: Admission rate bias (Zahlen von Sackett 1979 und Hinweis auf Berkson 1946; Originale nicht geöffnet)</li>
+</ul></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),de=(v,n=2)=>v.toFixed(n).replace('.',',').replace('-','−');
+const press=(btns,on)=>btns.forEach(b=>b.setAttribute('aria-pressed',b===on));
+// Zufall mit festem Startwert
+let sd=7;const rnd=()=>{sd=(sd*1664525+1013904223)%4294967296;return sd/4294967296};
+const gs=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
+const pts=Array.from({length:400},()=>[gs(),gs()]);
+const pdf=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+const cdf=x=>{const n=600,a=-8;if(x<a)return 0;if(x>8)return 1;const h=(x-a)/n;let s=pdf(a)+pdf(x);for(let i=1;i<n;i++)s+=pdf(a+i*h)*(i%2?4:2);return s*h/3};
+const inv=p=>{let a=-8,b=8;for(let i=0;i<50;i++){const m=(a+b)/2;cdf(m)<p?a=m:b=m}return(a+b)/2};
+const cloud=(cx,cy,k,thr,on,off,r)=>pts.map(([x,y])=>{const s=(x+y)/Math.SQRT2>thr;return Math.abs(x)>2.9||Math.abs(y)>2.9?'':`<circle cx="${(cx+x*k).toFixed(1)}" cy="${(cy-y*k).toFixed(1)}" r="${s?r+.6:r}" fill="${s?on:off}"/>`}).join('');
+// Trendlinie der Auswahl: Mittelwert m, Steigung = Korrelation (gleiche Varianzen)
+const sel=q=>{if(q>=1)return{thr:-99,c:0,m:0};const a=inv(1-q),l=pdf(a)/q,v=1-l*(l-a);return{thr:a,c:(v-1)/(v+1),m:l/Math.SQRT2}};
+const trend=(cx,cy,k,o,col)=>{const w=1.5;return `<path d="M${cx+(o.m-w)*k} ${cy-(o.m-w*o.c)*k}L${cx+(o.m+w)*k} ${cy-(o.m+w*o.c)*k}" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>`};
+{const o=sel(.2);$('hero').innerHTML=cloud(280,185,56,o.thr,'#f2b422','rgba(255,255,255,.28)',4)+trend(280,185,56,o,'#fff')}
+const drawSel=()=>{const q=+$('q').value/100,o=sel(q);
+$('sel').innerHTML='<path d="M30 10V300H350" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>'+cloud(190,155,48,o.thr,'#f2b422','rgba(255,255,255,.28)',3)+trend(190,155,48,o,'#fff')+'<g fill="rgba(255,255,255,.8)" font-size="13.5"><text x="350" y="320" text-anchor="end">Originalität →</text><text x="20" y="12" text-anchor="end" transform="rotate(-90 20 12)">Sorgfalt →</text></g>';
+$('oq').textContent=Math.round(q*100)+' %';$('rs').textContent=de(o.c)};
+$('q').addEventListener('input',drawSel);drawSel();
+// Bausteine
+const T=[
+{n:['Regen','nasse Straße','langer Bremsweg'],a:[1,1],o:[['Offen: Außen hängt zusammen','Regen verlängert den Bremsweg, und zwar über die nasse Straße. Dieser Zusammenhang ist echt.'],['Zu: Der Zusammenhang verschwindet','Bei gleich nasser Straße verrät der Regen nichts mehr über den Bremsweg (wenn er nur so wirkt). Wer hier kontrolliert, rechnet die gesuchte Wirkung weg.']]},
+{n:['graue Haare','Alter','Bluthochdruck'],a:[0,1],o:[['Offen: Außen hängt zusammen','Menschen mit grauen Haaren haben häufiger Bluthochdruck. Das eine verursacht aber nicht das andere, beides kommt mit dem Alter. Alter ist eine Störgröße (Confounder).'],['Zu: Der Scheinzusammenhang verschwindet','Vergleichst du Gleichaltrige, fällt dieser Umweg weg. Genau dafür ist Kontrollieren da.']]},
+{n:['leere Batterie','springt nicht an','leerer Tank'],a:[1,0],o:[['Zu: Außen ist unabhängig','Über alle Autos hinweg sagt der Zustand der Batterie nichts über den Tank.'],['Offen: Ein Zusammenhang entsteht','Du siehst nur Autos, die nicht anspringen. Ist die Batterie voll, wird der leere Tank wahrscheinlicher. Das Wissen über eine Ursache verändert die Wahrscheinlichkeit der anderen, obwohl keine auf die andere wirkt.']]}];
+let t=0,c=0;const dag=()=>{const k=T[t],y=t===0?[95,95,95]:t===1?[140,45,140]:[45,140,45],x=[62,180,298],open=(t===2)===!!c;
+const col=open?'var(--c-conflict)':'var(--muted)';
+const ar=(i,j)=>{const dx=x[j]-x[i],dy=y[j]-y[i],hx=58,hy=26;const f=Math.min(Math.abs(hx/dx),dy?Math.abs(hy/dy):9);return `<path d="M${x[i]+dx*f} ${y[i]+dy*f}L${x[j]-dx*f} ${y[j]-dy*f}" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#ah)"/>`};
+const box=i=>{const w=k.n[i].split(' '),two=w.length>1,m=i===1&&c;return `<rect x="${x[i]-52}" y="${y[i]-22}" width="104" height="44" rx="10" fill="${m?'var(--accent)':'var(--chip)'}" stroke="${m?'var(--ink)':'none'}" stroke-width="2.5"/><text text-anchor="middle" font-size="13.5" font-weight="600" fill="${m?'#15202a':'var(--ink)'}">${two?`<tspan x="${x[i]}" y="${y[i]-3}">${w[0]}</tspan><tspan x="${x[i]}" y="${y[i]+14}">${w.slice(1).join(' ')}</tspan>`:`<tspan x="${x[i]}" y="${y[i]+5}">${w[0]}</tspan>`}</text>`};
+const oy=t===2?14:172,sy=t===2?20:t===1?165:120;
+$('dag').innerHTML=(k.a[0]?ar(0,1):ar(1,0))+(k.a[1]?ar(1,2):ar(2,1))+[0,1,2].map(box).join('')+`<path d="M62 ${sy}Q180 ${t===2?-6:t===1?192:190} 298 ${sy}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="${open?'none':'2 8'}" stroke-linecap="round"/>`;
+$('dstate').textContent=k.o[c][0];$('dtext').textContent=k.o[c][1];$('ctl').setAttribute('aria-pressed',!!c);$('ctl').textContent=c?'Mitte wird kontrolliert':'Mitte kontrollieren'};
+const tb=[...$('typ').children];tb.forEach(b=>b.onclick=()=>{t=+b.dataset.t;c=0;press(tb,b);dag()});$('ctl').onclick=()=>{c=1-c;dag()};dag();
+// Geburtsgewicht
+const SD=450,P=.01,B=.004,RR=1.4,MU=.2,M=[3370,3145];
+const bw=()=>{const s=+$('u').value;
+const mort=(w,S)=>{const a=(1-P)*pdf((w-M[S])/SD),b=P*pdf((w-M[S]+s)/SD);return (a*B+b*MU)/(a+b)*(S?RR:1)*1000};
+const g=S=>{const l=(1-P)*cdf((2500-M[S])/SD),lu=P*cdf((2500-M[S]+s)/SD),h=1-P-l,hu=P-lu,f=S?RR:1;return[(l*B+lu*MU)/(l+lu)*f,(h*B+hu*MU)/(h+hu)*f,((1-P)*B+P*MU)*f,lu/(l+lu)]};
+const a=g(1),z=g(0),r=[0,1,2].map(i=>a[i]/z[i]);
+const X=w=>46+(w-1500)/3000*304,Y=v=>245-Math.log10(v)/Math.log10(400)*225;
+const line=(S,col,d)=>`<path d="${Array.from({length:61},(_,i)=>{const w=1500+i*50;return(i?'L':'M')+X(w).toFixed(1)+' '+Y(mort(w,S)).toFixed(1)}).join('')}" fill="none" stroke="${col}" stroke-width="3.2" ${d?'stroke-dasharray="8 5"':''}/>`;
+$('bw').innerHTML=`<rect x="46" y="20" width="${X(2500)-46}" height="225" fill="var(--accent)" opacity=".16"/>`+[1,10,100].map(v=>`<path d="M46 ${Y(v)}H350" stroke="var(--line)"/><text x="40" y="${Y(v)+4}" text-anchor="end" font-size="12.5" fill="var(--muted)">${v}</text>`).join('')+[1500,2500,3500,4500].map(w=>`<text x="${X(w)-(w===4500?14:0)}" y="263" text-anchor="middle" font-size="12.5" fill="var(--muted)">${(w/1000).toFixed(3)}</text>`).join('')+line(0,'var(--cat)')+line(1,'var(--c-duo)',1)+`<text x="46" y="12" font-size="13" fill="var(--muted)">Todesfälle je 1.000 Kinder (logarithmisch)</text><text x="350" y="282" text-anchor="end" font-size="13" fill="var(--muted)">Geburtsgewicht in g</text><text x="350" y="40" text-anchor="end" font-size="13" fill="var(--muted)">gelb: unter 2.500 g</text>`;
+$('ou').textContent=s.toLocaleString('de-DE')+' g';['b1','b2','b3'].forEach((i,n)=>$(i).textContent=de(r[n]));
+$('bt').textContent=s===0?'U tötet, beeinflusst das Gewicht aber nicht. Das Gewicht ist dann kein Collider, und Aufteilen schadet nicht.':`Unter 2.500 g haben ${de(z[3]*100,1)} % der Kinder von Nichtraucherinnen U, aber nur ${de(a[3]*100,1)} % der Kinder von Raucherinnen. ${r[0]<1?'Dieser Unterschied überdeckt die wahre Schädigung: Rauchen sieht schützend aus.':'Das drückt das Verhältnis unter den wahren Wert 1,40.'}`};
+$('u').addEventListener('input',bw);bw();
+// Denkfragen
+const Q=[
+['Pumpen und Wartung','In einem Werk fallen häufig gewartete Pumpen öfter aus. Stark ausgelastete Pumpen verschleißen schneller und werden zugleich häufiger gewartet. Du willst wissen, wie Wartung auf Ausfälle wirkt. Auslastung kontrollieren?',['Ja','Nein'],0,'Gabel: Wartung ← Auslastung → Ausfall.','Die Auslastung ist eine gemeinsame Ursache und öffnet eine Hintertür. Kontrollierst du sie, vergleichst du gleich belastete Pumpen, und der Vorwurf an die Wartung kann verschwinden oder sich umkehren.'],
+['Training und Rückenschmerz','Eine Gruppe trainiert zugelost zwölf Wochen, die andere nicht. Danach misst du Rumpfkraft und Schmerzen. Du willst die Gesamtwirkung des Trainings. Die Rumpfkraft nach dem Programm kontrollieren?',['Ja','Nein'],1,'Kette: Training → Rumpfkraft → Schmerz.','Die Kraft ist ein Teil des Wirkwegs. Hältst du sie fest, rechnest du diesen Teil der Wirkung weg. Dazu kommt ein zweites Problem: Wirkt etwas Verborgenes, etwa der allgemeine Gesundheitszustand, auf Kraft und Schmerz, dann ist die Kraft zugleich ein Collider. Selbst das Losverfahren schützt davor nicht.'],
+['Nur die Ausfälle','Du untersuchst Rückläufer eines Sensors. Unter ihnen haben Geräte mit Lötfehler auffallend selten einen Feuchteschaden. Jemand schlägt vor, der Lötfehler halte Feuchtigkeit ab. Ist der Schluss zulässig?',['Ja','Nein'],1,'Collider: Lötfehler → Rücklauf ← Feuchteschaden.','Jeder der beiden Defekte reicht für einen Rückläufer. Hat ein Gerät keinen Lötfehler, muss es einen anderen Grund geben, also häufiger Feuchtigkeit. Der negative Zusammenhang kann allein durch die Auswahl entstehen. Prüfen lässt sich das mit einer Stichprobe aus allen ausgelieferten Geräten.']];
+$('quiz').innerHTML=Q.map((q,i)=>`<div class="card quiz"><h3>${q[0]}</h3><p>${q[1]}</p><div class="row">${q[2].map((o,j)=>`<button class="st-btn" data-q="${i}" data-j="${j}" aria-pressed="false">${o}</button>`).join('')}</div><div class="ans" id="a${i}" aria-live="polite" hidden></div></div>`).join('');
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=Q[+b.dataset.q],ok=+b.dataset.j===q[3];press([...b.parentNode.children],b);const a=$('a'+b.dataset.q);a.hidden=false;a.innerHTML=`<b>${ok?'Richtig.':'Nicht ganz: '+q[2][q[3]]+'.'} ${q[4]}</b><p>${q[5]}</p>`};
+}
+</script>
+</body></html>

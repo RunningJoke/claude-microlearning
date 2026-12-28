@@ -1,5 +1,16 @@
 [
  {
+  "datum": "2026-12-28",
+  "titel": "Wann Kontrollieren in die Irre führt",
+  "leitfrage": "Wann macht das Herausrechnen einer Variable ein Ergebnis erst falsch? Mit Kausaldiagrammen, zwei Simulationen und einer Regel für die eigene Auswertung.",
+  "gebiet": "Statistik",
+  "farbe": "c-coop",
+  "format": "Interaktiv",
+  "dauer": "17 min",
+  "datei": "einheiten/2026-12-28-kontrollieren-collider/",
+  "bild": "einheiten/2026-12-28-kontrollieren-collider/vorschau.png"
+ },
+ {
   "datum": "2026-12-27",
   "titel": "Was der Boden über Magma verrät",
   "leitfrage": "Was lässt sich aus der Hebung eines Vulkans über das Magma darunter schließen, und was nicht? Mit zwei Simulationen und vier Fragen für jede Rückrechnung.",
