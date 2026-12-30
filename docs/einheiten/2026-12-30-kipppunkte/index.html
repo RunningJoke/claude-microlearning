@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Kündigt sich ein Kipppunkt an?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../assets/schriften.css">
+<style>
+/* Tokens aus dem Designsystem Spieltisch */
+:root,[data-theme="light"]{color-scheme:light;--bg:#eef1f4;--surface:#ffffff;--ink:#15202a;--muted:#586572;--line:#d9e0e7;--chip:#e4e9ee;--accent:#f2b422;--accent-ink:#15202a;--focus:#2b6fd6;--c-quick:#2a9d8f;--c-coop:#3f74cf;--c-conflict:#b8392f;--c-duo:#e0694a;--stage:#0d1318;--on-glass:#ffffff;--d-base:#090c0f;--d-fill:rgba(255,255,255,.07);--d-line:rgba(255,255,255,.13);--d-text:rgba(255,255,255,.92);--d-soft:rgba(255,255,255,.70)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e151b;--surface:#17212a;--ink:#e7edf2;--muted:#9babb8;--line:#273440;--chip:#22303b;--focus:#7fb0ff}}
+[data-theme="dark"]{color-scheme:dark;--bg:#0e151b;--surface:#17212a;--ink:#e7edf2;--muted:#9babb8;--line:#273440;--chip:#22303b;--focus:#7fb0ff}
+:root{--space-1:6px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--radius-md:12px;--radius-lg:16px;--radius-pill:999px;--ease-out:cubic-bezier(.2,.8,.2,1);--font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--font-body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--cat:var(--c-coop);--cat-text:#3f74cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+section,header,footer{padding:clamp(40px,7vw,72px) max(16px,env(safe-area-inset-left))}
+section+section:not(.dark){padding-top:0}.dark+section:not(.dark){padding-top:clamp(40px,7vw,72px)!important}
+.in{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-4)}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0;padding:0}
+h1{font:800 clamp(36px,8.5vw,64px)/1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+h1 mark{background:linear-gradient(transparent 70%,var(--accent) 70%,var(--accent) 94%,transparent 94%);color:inherit}
+h2{font:800 clamp(28px,6vw,44px)/1.05 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+h3{font:800 20px/1.2 var(--font-display)}
+p{max-width:62ch}.lead{font-size:clamp(18px,4.4vw,21px)}
+.eyebrow{font:600 12px/1.3 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--d-soft);display:flex;align-items:center;gap:var(--space-2)}
+.eyebrow svg{width:18px;height:18px;fill:var(--accent);flex:none}
+.dark{background:color-mix(in srgb,var(--c-coop) 30%,var(--d-base));color:var(--d-text)}
+header .in{max-width:1080px;display:grid;gap:var(--space-5);align-items:center}
+header .tx{display:flex;flex-direction:column;gap:var(--space-4)}
+@media(min-width:760px){header .in{grid-template-columns:1.1fr 1fr}}
+svg{display:block;width:100%;height:auto}svg text{font-family:var(--font-body)}
+.facts{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none}
+.st-fact{font:500 13.5px/1.2 var(--font-body);padding:9px 13px;border-radius:var(--radius-pill);background:var(--d-fill);border:1px solid var(--d-line);color:var(--d-text)}
+figcaption,.cap{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:var(--space-2)}
+.dark figcaption,.dark .cap{color:var(--d-soft)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.dark .card{background:var(--d-fill);border-color:var(--d-line)}
+.terms{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.st-mech{padding:14px var(--space-4);border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.st-mech dt{font-weight:700}.st-mech dd{margin-top:var(--space-1);color:var(--muted);font-size:14.5px;line-height:1.5}
+.dark .st-mech{background:var(--d-fill);border-color:var(--d-line)}.dark .st-mech dd{color:var(--d-soft)}
+.st-btn{font:600 14px/1.2 var(--font-body);min-height:44px;padding:8px var(--space-4);border:0;cursor:pointer;border-radius:var(--radius-md);background:var(--chip);color:var(--ink);text-align:left}
+.dark .st-btn{background:var(--d-fill);color:var(--on-glass);border:1px solid var(--d-line)}
+.st-btn[aria-pressed=true]{background:var(--cat-text);color:#fff}
+.dark .st-btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-2)}.col{display:grid;gap:var(--space-2)}
+.ans{border-top:1px solid var(--line);padding-top:var(--space-3)}.dark .ans{border-color:var(--d-line)}
+.ans b:first-child{display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4}
+th,td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border:0;font-weight:600;color:var(--muted);font-size:13.5px}tbody th{font-weight:500}
+td{font-variant-numeric:tabular-nums}
+.bar{display:grid;gap:4px}.bar div{height:22px;border-radius:6px;background:var(--cat)}.bar.x div{background:var(--accent)}
+.bar span{font-size:14px;display:flex;justify-content:space-between;gap:var(--space-3)}.bar span b{white-space:nowrap;flex:none}
+.take{font:800 clamp(24px,5.4vw,36px)/1.15 var(--font-display);letter-spacing:-.01em;max-width:none;text-wrap:balance}
+footer{font-size:12.5px;line-height:1.5;color:var(--muted)}footer li{margin-bottom:var(--space-2)}footer ul{padding-left:18px}
+
+.formula{font:500 clamp(17px,4.6vw,22px)/1.5 "Cambria Math",Cambria,Georgia,serif;overflow-x:auto;white-space:nowrap;padding:4px 0}
+.formula i{font-style:italic}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .2em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em 2px}.fr>span:last-child{padding:2px .3em 0}
+.sym{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14.5px;line-height:1.45}.sym dt{font:italic 500 17px/1.3 Cambria,Georgia,serif}.sym dd{color:var(--muted)}
+label{font-size:14.5px;font-weight:600;display:grid;gap:2px}label span{display:flex;justify-content:space-between;gap:12px}
+input[type=range]{width:100%;height:44px;accent-color:var(--cat-text);margin:0}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}.read div{background:var(--chip);border-radius:var(--radius-md);padding:10px}.read b{display:block;font:800 19px/1.2 var(--font-display);font-variant-numeric:tabular-nums}.read span{font-size:13px;line-height:1.3;color:var(--muted);display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}.key span{display:inline-flex;align-items:center;gap:8px}.key svg{width:30px;height:10px;flex:none}
+.dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--muted)}.dots i.e{background:var(--c-conflict);border-color:var(--c-conflict)}
+.duo{display:grid;gap:var(--space-4);grid-template-columns:minmax(0,1fr)}@media(min-width:620px){.duo{grid-template-columns:54fr 144fr}}
+.duo h3 small{display:block;font:500 14px/1.4 var(--font-body);color:var(--muted);margin-top:4px}
+ol.q4{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-3)}ol.q4 b{display:block}
+header h1{overflow-wrap:break-word;hyphens:manual}
+
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-3);counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4)}
+ol.steps>li::before{content:counter(s);font:800 18px/32px var(--font-display);width:32px;height:32px;border-radius:50%;background:var(--cat-text);color:#fff;text-align:center;grid-row:1/4}
+ol.steps h3{align-self:center}ol.steps p{font-size:15.5px;grid-column:2}
+.stop{color:var(--muted)}
+.dirs td{white-space:nowrap}
+.sw{width:22px;height:4px;border-radius:2px;display:inline-block}
+</style></head>
+<body>
+<header class="dark"><div class="in">
+<div class="tx">
+<p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 0-3.7 5.5C5.500 8.500 2 10 2 12c0 1.300 1.600 1.700 4.500 1.700C6 16.500 4 19 4 21c0 .7.5 1 1.200 1H10c.8 0 1.200-3.500 2-3.500s1.200 3.500 2 3.500h4.800c.7 0 1.200-.3 1.200-1 0-2-2-4.500-2.500-7.300 2.900 0 4.500-.4 4.500-1.700 0-2-3.500-3.500-6.300-4.500A4 4 0 0 0 12 2z"/></svg>Dynamische Systeme · Ökologie · Klima</p>
+<h1>Kündigt sich ein <mark>Kipppunkt</mark> an?</h1>
+<p class="lead">Seen, Bestände und Strömungen können lange stabil wirken und dann abrupt in einen anderen Zustand wechseln. Der Mittelwert verrät davon oft wenig. Du lernst, was man stattdessen misst, warum das funktioniert und wie du dich vor Fehlalarmen schützt.</p>
+<ul class="facts"><li class="st-fact">etwa 18 Minuten</li><li class="st-fact">2 Simulationen, 3 Denkfragen</li><li class="st-fact">ohne Rechnen</li></ul>
+</div>
+<figure><svg id="hero" viewBox="0 0 560 330" role="img" aria-label="Drei Potentiallandschaften: Die Mulde, in der die Kugel liegt, wird von links nach rechts flacher und verschwindet fast"></svg>
+<figcaption>Dasselbe System, von links nach rechts immer näher am Kipppunkt. Die Lage der Kugel verschiebt sich nur wenig. Was sich stark ändert, ist die Form ihrer Mulde.</figcaption></figure>
+</div></header>
+
+<section><div class="in">
+<h2>Der Zustand sagt wenig, die Rückkehr viel</h2>
+<p>Nimm ein System mit einem Zustand <i>x</i> und einem Parameter <i>p</i>, der sich langsam verschiebt: Nährstoffe in einem See, Fischereidruck, Süßwasser im Nordatlantik. Es gilt d<i>x</i>/d<i>t</i> = <i>f</i>(<i>x</i>, <i>p</i>). Am stabilen Gleichgewicht linearisiert bleibt für kleine Abweichungen <i>δ</i>:</p>
+<div class="card"><div class="formula">d<i>δ</i>/d<i>t</i> = −<i>k</i> <i>δ</i></div>
+<dl class="sym"><dt>k</dt><dd>Rückstellrate, in 1/Zeit. Sie ist der negative Realteil des führenden Eigenwerts, also der Abstand des langsamsten Pols von der Stabilitätsgrenze</dd><dt>1/k</dt><dd>Erholungszeit: So lange dauert es, bis eine Störung auf 37 % abgeklungen ist</dd></dl></div>
+<p>Ein Kipppunkt ist hier genauer eine <strong>Bifurkation</strong>: ein Parameterwert, an dem das Gleichgewicht seine Stabilität verliert oder verschwindet. Dort wird der Realteil des führenden Eigenwerts null. Weil er sich stetig ändert, muss <i>k</i> auf dem Weg dorthin gegen null gehen. Das System erholt sich also immer langsamer, schon bevor es kippt. Das heißt <strong>kritische Verlangsamung</strong> (critical slowing down).</p>
+<p>Bemerkenswert daran ist, was man <em>nicht</em> braucht: die Gleichung. Nahe an einer Bifurkation verhalten sich ein See, ein Fischbestand und eine Meeresströmung in dieser Hinsicht gleich. Darauf beruht die Hoffnung auf allgemeine Frühwarnsignale.</p>
+<div class="card">
+<h3>Der Haken steckt schon in der Wurzel</h3>
+<p>Beim typischen abrupten Kippen, der Sattel-Knoten-Bifurkation, treffen sich ein stabiler und ein instabiler Zustand und löschen sich aus. In der Nähe gilt <i>k</i> ∝ √Abstand.</p>
+<figure><svg id="root" viewBox="0 0 360 200" role="img" aria-label="Rückstellrate über dem zurückgelegten Weg zum Kipppunkt. Nach 75 Prozent des Wegs ist noch die Hälfte der Rückstellrate übrig"></svg></figure>
+<p>Nach drei Vierteln des Wegs ist noch die Hälfte der Rückstellrate da. Der große Abfall kommt erst kurz vor Schluss. Das Signal ist also am schwächsten, solange noch viel Zeit zum Handeln wäre.</p>
+</div>
+</div></section>
+
+<section><div class="in">
+<h2>Die Rückstellrate messen, ohne anzustoßen</h2>
+<p>Am besten gibt man dem System einen kleinen Stoß und misst, wie schnell es zurückkehrt. Im Labor geht das: Bei Cyanobakterien, die mit steigendem Licht auf ihren Zusammenbruch zusteuerten, wurde die Erholung nach kleinen Störungen tatsächlich langsamer. Einen See oder eine Meeresströmung kannst du selten so prüfen. Aber die Natur stößt von allein: Wetter und Zufall stören das System ständig. Als Modell dient dieselbe Gleichung mit Rauschen (Ornstein-Uhlenbeck-Prozess):</p>
+<div class="card">
+<div class="formula">d<i>δ</i> = −<i>k</i> <i>δ</i> d<i>t</i> + <i>σ</i> d<i>W</i></div>
+<div class="formula">Varianz = <span class="fr"><span><i>σ</i>²</span><span>2<i>k</i></span></span> &emsp; AC1 = e<sup style="font-size:.7em">−<i>k</i> Δ<i>t</i></sup></div>
+<dl class="sym"><dt>σ</dt><dd>Stärke der zufälligen Stöße</dd><dt>dW</dt><dd>weißes Rauschen: Jeder Stoß ist unabhängig vom vorigen</dd><dt>AC1</dt><dd>Autokorrelation zum vorigen Messwert, für stabile Systeme hier zwischen 0 und 1. Nahe 1 heißt: Das System hat ein langes Gedächtnis</dd><dt>Δt</dt><dd>Abstand zwischen zwei Messungen</dd></dl>
+</div>
+<p>Sinkt <i>k</i>, steigen beide Größen. Sie sind aber keine unabhängigen Belege, und sie haben verschiedene blinde Flecken. In der Varianz steckt <i>σ</i>, in der AC1 nicht. Gerade deshalb lohnt es sich, beide zu betrachten: Ihr <strong>Muster</strong> grenzt die Ursache ein.</p>
+<div class="card"><table class="dirs">
+<thead><tr><th>Was sich ändert</th><th>Varianz</th><th>AC1</th></tr></thead>
+<tbody>
+<tr><th>Rückstellrate sinkt</th><td>steigt</td><td>steigt</td></tr>
+<tr><th>Stöße werden stärker</th><td>steigt</td><td>gleich</td></tr>
+<tr><th>Stöße werden träger (bei gleicher Streuung)</th><td>steigt</td><td>steigt</td></tr>
+<tr><th>Messgerät rauscht weniger</th><td>fällt</td><td>steigt</td></tr>
+</tbody></table>
+<p>Zeile 3 ist die gefährliche. „Träger“ heißt: Die Stöße hängen zeitlich immer stärker zusammen, etwa wenn auf ein warmes Jahr immer öfter noch eines folgt. Dann sieht ein System mit unveränderter Rückstellrate genauso aus wie eines vor dem Kippen.</p></div>
+</div></section>
+
+<section class="dark"><div class="in">
+<h2>Fünf Geschichten, zwei Kurven</h2>
+<p>Hier läuft immer dasselbe System mit zwei stabilen Zuständen. Nur im ersten Fall nähert es sich einem Kipppunkt. Achte darauf, was die beiden unteren Kurven bis zur gestrichelten Linie tun, denn dort endet die Auswertung.</p>
+<div class="card">
+<div class="row" id="sc"></div>
+<figure><svg id="lab1" viewBox="0 0 360 330" role="img" aria-label="Zeitreihe des Zustands, darunter Varianz und AC1 im gleitenden Fenster"></svg></figure>
+<p id="lab1t" aria-live="polite"></p>
+<button class="st-btn" id="re1" style="justify-self:start;align-self:flex-start">Neuer Zufall</button>
+</div>
+<dl class="terms"><div class="st-mech"><dt>Kendalls τ (tau)</dt><dd>Maß für einen Trend: +1, wenn jeder spätere Wert höher liegt als jeder frühere, −1 beim Gegenteil. Um 0 gibt es keine Richtung. Es zählt nur die Reihenfolge, nicht die Größe des Anstiegs.</dd></div>
+<div class="st-mech"><dt>Gleitendes Fenster</dt><dd>Varianz und AC1 werden immer aus den letzten 500 Werten berechnet. Das Fenster wandert Schritt für Schritt nach rechts. Darum beginnen die unteren Kurven erst in der Mitte.</dd></div></dl>
+<p>Würfle ein paarmal neu. Beim letzten Fall, dem Stoß, kippt das System ganz ohne Vorzeichen: Die Mulde war nie flacher, jemand hat die Kugel nur über den Rand geworfen. <strong>Verlangsamung warnt vor schwindender Stabilität, nicht vor Unglück.</strong></p>
+</div></section>
+
+<section><div class="in">
+<h2>Wie deutlich muss ein Anstieg sein?</h2>
+<p>Ein τ von 0,6 klingt überzeugend. Übliche Tests für Kendalls τ setzen aber unabhängige Werte voraus, und benachbarte Fenster teilen fast alle ihre Daten. Ihre Kurven wandern deshalb auch im stabilen System über lange Strecken in eine Richtung. Wie weit, lässt sich simulieren: in Grau 400 stabile Systeme, in Farbe 400, deren Rückstellrate von 0,7 auf 0,2 sinkt.</p>
+<div class="card">
+<div class="row" id="len"><button class="st-btn" aria-pressed="false" data-n="100">100 Messwerte</button><button class="st-btn" aria-pressed="true" data-n="400">400</button><button class="st-btn" aria-pressed="false" data-n="1600">1.600</button></div>
+<figure><svg id="lab2" viewBox="0 0 360 220" role="img" aria-label="Zwei Häufigkeitsverteilungen von Kendalls tau, für stabile und für verlangsamende Systeme"></svg></figure>
+<div class="key"><span><i class="sw" style="background:#8896a3"></i>stabil</span><span><i class="sw" style="background:#e0694a"></i>wird langsamer</span></div>
+<label for="th"><span>Alarm ab τ = <output id="oth"></output></span><input type="range" id="th" min="0" max="0.95" step="0.05" value="0.75"></label>
+<div class="read" aria-live="polite"><div><b id="r1"></b><span>der stabilen Systeme lösen Fehlalarm aus</span></div><div><b id="r2"></b><span>der gefährdeten werden erkannt</span></div><div><b id="r3"></b><span>der Alarme sind echt, wenn 5 von 100 Systemen gefährdet sind</span></div></div>
+</div>
+<p>Drei Dinge fallen auf. Erstens löst eine Schwelle von 0,5 bei rund jedem fünften stabilen System Alarm aus, und längere Messreihen ändern daran kaum etwas. Zweitens helfen längere Reihen sehr wohl beim Erkennen: Die farbige Verteilung rückt nach rechts. Drittens bleibt bei seltenen Gefahren ein großer Teil der Alarme falsch, selbst wenn das Verfahren gut ist.</p>
+<p>Dahinter steckt eine Grenze, die beim reinen Beobachten einer einzelnen Reihe bleibt. Aus einem Fenster der Länge <i>T</i> lässt sich <i>k</i> nur mit einem relativen Fehler von mindestens etwa √(2/(<i>kT</i>)) schätzen (Näherung im linearen Modell). Dabei ist <i>kT</i> die Zahl der Erholungszeiten im Fenster. Bei 50 Erholungszeiten sind das 20 %, bei 200 noch 10 %. Sind es schon mehrere Messwerte je Erholungszeit, hilft dichteres Messen wenig, längeres dagegen schon. Und je langsamer das System wird, desto weniger Erholungszeiten passen ins Fenster: Die Messung wird gerade dann relativ unschärfer, wenn es darauf ankommt.</p>
+</div></section>
+
+<section><div class="in">
+<h2>So gehst du vor</h2>
+<p>Das Vorgehen folgt im Kern der Methodenübersicht von Vasilis Dakos und Kollegen (2012), ergänzt um spätere Kritik. Es passt auf jede Größe, die du regelmäßig misst: Prozessdaten, Wasserqualität, Bestände, Netzlasten. An den heiklen Stellen steht, wann du besser aufhörst.</p>
+<ol class="steps">
+<li><h3>Mechanismus klären</h3><p>Gibt es eine Größe, die sich langsam verschiebt, und eine Rückkopplung, die das System kippen lassen kann? Schreib beides in einem Satz auf.</p><p class="stop"><strong>Stopp,</strong> wenn nicht. Ohne langsame Annäherung an eine Bifurkation gibt es nichts zu warnen.</p></li>
+<li><h3>Prüfen, ob du anstoßen darfst</h3><p>Ein kleiner, bekannter Stoß misst die Erholungszeit direkt und hängt kaum am unbekannten Rauschen. Wiederhole ihn über Monate mit gleicher Stärke. Nur wenn das nicht geht, weiter mit Schritt 3.</p></li>
+<li><h3>Zeitskalen vergleichen</h3><p>Schätze die Erholungszeit daraus, wie schnell die Autokorrelation abfällt. Der Messabstand sollte nicht viel größer sein, das Fenster viele Dutzend Erholungszeiten umfassen, und die Verschiebung muss langsamer sein als beides.</p><p class="stop"><strong>Stopp,</strong> wenn AC1 schon am Anfang nahe 0 liegt: Dann misst du zu selten, oder Messrauschen überdeckt das System.</p></li>
+<li><h3>Reihe säubern</h3><p>Gleiche Abstände, dasselbe Messgerät, Ende vor einem etwaigen Sprung. Lücken nicht gedankenlos auffüllen: Interpolierte Werte ähneln ihren Nachbarn und können so Korrelation vortäuschen.</p></li>
+<li><h3>Trend abziehen</h3><p>Ein wandernder Mittelwert erhöht Varianz und AC1 von allein. Zieh eine geglättete Kurve ab. Zu schmal geglättet, entfernst du das Signal mit. Zu breit, bleibt der Trend drin.</p></li>
+<li><h3>Beide Kenngrößen berechnen</h3><p>Varianz und AC1 im gleitenden Fenster, üblich ist die halbe Reihe. Vergleiche ihr Muster mit der Tabelle oben. Laufen sie auseinander, suche zuerst nach Rauschen und Messgerät.</p></li>
+<li><h3>Gegen Ersatzreihen testen</h3><p>Passe ein <em>stabiles</em> Modell an deine Daten an, erzeuge damit 1.000 künstliche Reihen und schick sie durch genau dieselbe Auswertung. Wie oft ist deren τ so hoch wie deines? Rechne auch Reihen, in denen nur das Rauschen träger wird. Wiederhole alles mit Fenstern von 25 bis 75 % der Reihe und mit anderer Glättung. Simuliere auch den Ernstfall, damit du weißt, ob dein Verfahren ihn überhaupt fände.</p><p class="stop"><strong>Stopp,</strong> wenn das Ergebnis an einer einzigen Einstellung hängt.</p></li>
+<li><h3>Vorsichtig formulieren</h3><p>Hast du trägere Stöße und Änderungen am Messgerät ausgeschlossen, ist gut gestützt: „Die Daten passen zu einer langsameren Erholung.“ Nicht belegt ist, <em>wann</em> es kippt, und auch nicht, <em>ob</em> es abrupt kippt.</p></li>
+</ol>
+</div></section>
+
+<section><div class="in">
+<h2>Zwei Bewährungsproben</h2>
+<h3>Ein See, absichtlich gekippt</h3>
+<p>Stephen Carpenter und Kollegen setzten 2008 und 2009 in drei Schritten Forellenbarsche in den Peter Lake in Michigan ein und verfolgten bis 2010, wie sich das Nahrungsnetz umbaute. Der benachbarte Paul Lake blieb unverändert. Täglich gemessen wurde unter anderem Chlorophyll, ein Maß für die Algenmenge. Im manipulierten See war die Varianz zeitweise hoch, und die Autokorrelation lag phasenweise nahe 1. Solche Zeichen erschienen <strong>mehr als ein Jahr, bevor</strong> der Umbau abgeschlossen war. Die Stärke des Versuchs ist der Vergleich: Wetter trifft beide Seen, der Eingriff nur einen. Die Schwäche: Es ist ein einziges Seenpaar.</p>
+<h3>Eine Strömung, die niemand anhalten kann</h3>
+<p>Die atlantische Umwälzströmung (AMOC) bringt Wärme nach Norden. Direkte Messreihen sind kurz, also nutzt man Meerestemperaturen als Ersatzgröße. Eine Studie von 2023 rechnete die Verlangsamung hoch und kam auf ein Kippen um die Mitte des Jahrhunderts. Maya Ben-Yami und Kollegen prüften 2024, wie empfindlich diese Rechnung ist. Allein die Messunsicherheit der Temperaturdaten ergab Kippzeiten <strong>zwischen etwa 2050 und unendlich</strong>. Ein Wechsel des Datensatzes verschob das Ergebnis bis nach dem Jahr 3000.</p>
+<p>Ihr Urteil unterscheidet genau zwischen den beiden Fragen: Ob die Stabilität abgenommen hat, lässt sich vergleichsweise robust prüfen, am besten mit Autokorrelation oder Rückstellrate, bei der Varianz ist mehr Vorsicht nötig. Wann etwas kippt, lässt sich aus solchen Daten nicht verlässlich hochrechnen.</p>
+</div></section>
+
+<section class="dark"><div class="in">
+<h2>Was das Signal nicht kann</h2>
+<dl class="terms">
+<div class="st-mech"><dt>Keine Art des Übergangs</dt><dd>Die Rückstellrate wird auch bei sanften Bifurkationen null, an denen nichts springt. Selbst ohne Bifurkation kann sie sinken. Verlangsamung heißt „empfindlicher“, nicht „katastrophal“ (Kéfi und Kollegen, 2013).</dd></div>
+<div class="st-mech"><dt>Keine Zufallssprünge</dt><dd>Starkes Rauschen kann ein System aus einer unverändert tiefen Mulde werfen. Ob die abrupten Erwärmungen der letzten Eiszeit so entstanden, ist umstritten: Eine Analyse von 2010 fand davor keine Verlangsamung, eine spätere fand in einzelnen Frequenzbändern doch Signale, hält Rauschen aber ebenfalls für beteiligt.</dd></div>
+<div class="st-mech"><dt>Kein zu schneller Wandel</dt><dd>Verschiebt sich der Parameter schneller, als das System folgen kann, kann es kippen, obwohl das Gleichgewicht nie instabil wird. In Modellen steigen Varianz und Autokorrelation dann zwar auch, aber verspätet.</dd></div>
+<div class="st-mech"><dt>Kein Beweis aus der Rückschau</dt><dd>Wer nur Systeme untersucht, die gekippt sind, findet Vorzeichen auffällig oft auch dort, wo nur Zufall am Werk war. Carl Boettiger und Alan Hastings zeigten das 2012 mit simulierten Beständen. Diese hatten eine Schwelle zum Zusammenbruch, näherten sich ihr aber nicht systematisch an: Alle Parameter blieben konstant.</dd></div>
+</dl>
+</div></section>
+
+<section><div class="in">
+<h2>Zum Mitdenken</h2>
+<p>Drei Fälle, in denen das Verfahren in die Irre führen kann. Es geht ums Schließen, nicht ums Rechnen.</p>
+<div id="quiz" class="col" style="gap:16px"></div>
+</div></section>
+
+<section class="dark"><div class="in">
+<p class="eyebrow">Zum Mitnehmen</p>
+<p class="take">Miss nicht nur, wo ein System steht, sondern wie schnell es zurückkommt. Und frag bei jedem Anstieg, wie oft ein stabiles System ihn auch zeigen würde.</p>
+</div></section>
+
+<footer><div class="in">
+<p><strong>Quellen</strong></p>
+<ul>
+<li>Dakos V. et al. (2012): Methods for detecting early warnings of critical transitions in time series illustrated using simulated ecological data. PLoS ONE 7, e41010. doi 10.1371/journal.pone.0041010</li>
+<li>Kéfi S. et al. (2013): Early warning signals also precede non-catastrophic transitions. Oikos 122, 641–648. doi 10.1111/j.1600-0706.2012.20838.x</li>
+<li>Boettiger C., Hastings A. (2012): Quantifying limits to detection of early warning for critical transitions. arXiv 1204.6231</li>
+<li>Boettiger C., Hastings A. (2012): Early warning signals and the prosecutor’s fallacy. arXiv 1210.1204</li>
+<li>Carpenter S. R. et al. (2011): Early warnings of regime shifts: a whole-ecosystem experiment. Science 332, 1079 (Vorabfassung gelesen)</li>
+<li>Veraart A. J. et al. (2012): Recovery rates reflect distance to a tipping point in a living system. Nature 481, 357–359 (nur Abstract gelesen)</li>
+<li>Ben-Yami M. et al. (2024): Uncertainties too large to predict tipping times of major Earth system components from historical data. Science Advances 10, eadl4841. doi 10.1126/sciadv.adl4841</li>
+<li>Boettner C., Boers N. (2022): Critical slowing down in dynamical systems driven by nonstationary correlated noise. Physical Review Research 4, 013230 (nur Abstract gelesen)</li>
+<li>Smith T. et al. (2023): Reliability of resilience estimation based on multi-instrument time series. Earth System Dynamics 14, 173–183. doi 10.5194/esd-14-173-2023</li>
+<li>Ditlevsen P. D., Johnsen S. J. (2010): Tipping points: Early warning and wishful thinking. Geophysical Research Letters 37, L19703. doi 10.1029/2010GL044486</li>
+<li>Rypdal M.: Early-warning signals for the onsets of Greenland interstadials and the Younger Dryas-Preboreal transition. arXiv 1512.07381</li>
+<li>Ritchie P., Sieber J.: Early-warning indicators for rate-induced tipping. arXiv 1509.01696</li>
+</ul>
+<p>Eigene Rechnungen: Mustertabelle, Wurzelgesetz, Schätzfehler und beide Simulationen. Die AMOC-Studie von 2023 wurde nur über Ben-Yami et al. geprüft. Die Zahlen der Simulationen gelten für diese Modelle, nicht für echte Systeme. Simulation 1: d<i>x</i>/d<i>t</i> = 0,3 (<i>p</i> + <i>x</i> − <i>x</i>³) plus Störung; im ersten Fall würfelt die Seite neu, wenn das System schon vor dem Ende der Auswertung kippt oder gar nicht. Simulation 2: lineares Modell mit weißem Rauschen, Fenster ist die halbe Reihe, τ der AC1.</p>
+</div></footer>
+
+<script>
+{
+const rngOf=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gauss=u=>()=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(2*Math.PI*u());
+// Kendalls tau: gleichsinnige minus gegensinnige Paare
+const kendall=a=>{let s=0,n=a.length;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)s+=Math.sign(a[j]-a[i]);return s/(n*(n-1)/2)};
+// gleitender Trend: Gauß-Glättung mit Bandbreite b
+const smooth=(x,b)=>{const m=Math.ceil(3*b),w=[];for(let j=-m;j<=m;j++)w.push(Math.exp(-j*j/2/b/b));return x.map((_,i)=>{let s=0,n=0;for(let j=-m;j<=m;j++)if(i+j>=0&&i+j<x.length){s+=w[j+m]*x[i+j];n+=w[j+m]}return s/n})};
+// Varianz und Lag-1-Autokorrelation im gleitenden Fenster W, Ergebnis an Fensterenden
+const rolling=(x,W,step=1)=>{const V=[],A=[],T=[];for(let e=W;e<=x.length;e+=step){let m=0;for(let i=e-W;i<e;i++)m+=x[i];m/=W;let v=0,c=0;for(let i=e-W;i<e;i++){const d=x[i]-m;v+=d*d;if(i>e-W)c+=d*(x[i-1]-m)}V.push(v/W);A.push(c/v);T.push(e-1)}return{V,A,T}};
+// Szenarien: dx = 0.3 (p + x - x^3) dt + Stoerung
+const N=1200,END=1000,PC=-2/(3*Math.sqrt(3));
+const scenario=(id,seed)=>{const g=gauss(rngOf(seed)),x=[],dt=.1;let z=1.0885,u=0;
+ for(let t=0;t<N;t++){const f=Math.min(t/END,1),p=id=='tip'?.2+(PC-.2)*Math.min(t/1130,1.1):.2;
+  let s=id=='tip'?.055:.1,kap=0;if(id=='noise')s=.07*Math.pow(2.2,f);if(id=='red')kap=Math.pow(10,.7-1.3*f);
+  if(id=='shock'&&t==END+20)z=-.7;
+  for(let i=0;i<10;i++){let w=s*Math.sqrt(dt)*g();if(kap){const e=Math.exp(-kap*dt);u=u*e+.075*Math.sqrt(1-e*e)*g();w=u*dt}z+=.3*(p+z-z*z*z)*dt+w}
+  x.push(z+(id=='meter'?.16*(1-f):0)*g())}
+ return x};
+const analyse=x=>{const y=x.slice(0,END),m=smooth(y,60),r=rolling(y.map((v,i)=>v-m[i]),END/2,5);return{...r,tA:kendall(r.A),tV:kendall(r.V)}};
+// Zweite Simulation: AR(1)-Reihen mit fester oder sinkender Rueckstellrate
+const tauRun=(n,k0,k1,g)=>{const x=[];let z=g()/Math.sqrt(2*k0);for(let t=0;t<n;t++){const k=k0+(k1-k0)*t/(n-1),r=Math.exp(-k);z=z*r+Math.sqrt((1-r*r)/2/k)*g();x.push(z)}const W=n/2,q=rolling(x,W,Math.max(1,Math.floor(W/40)));return kendall(q.A)};
+const $=q=>document.querySelector(q),de=(v,d=2)=>v.toFixed(d).replace('.',',').replace('-','−');
+const press=b=>{for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b)};
+const line=(P)=>'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+// Kopfbild: V(x) = -(p x + x^2/2 - x^4/4)
+{let s='';[[.2,'stabil'],[-.12,'schon flacher'],[-.33,'kurz davor']].forEach(([p,l],j)=>{
+ const V=x=>-(p*x+x*x/2-x**4/4),x0=14+j*182,X=x=>x0+(x+1.6)/3.2*168;
+ let r=1;for(let i=0;i<60;i++)r-=(p+r-r**3)/(1-3*r*r);
+ const P=[];for(let x=-1.6;x<=1.601;x+=.04)P.push([X(x),Math.max(20,150-(V(x)-V(r))*150)]);
+ const base=290,Q=P.map(a=>[a[0],a[1]+40]);
+ s+=`<path d="${line(Q)}L${X(1.6)} ${base}L${X(-1.6)} ${base}Z" fill="#3f74cf" opacity=".55"/><path d="${line(Q)}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(r)}" cy="${190-15}" r="13" fill="#f2b422"/><text x="${x0+84}" y="318" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">${l}</text>`});
+$('#hero').innerHTML=s}
+// Wurzelgesetz
+{const X=v=>44+v*300,Y=v=>160-v*140,P=[];for(let i=0;i<=200;i++){const v=i/200;P.push([X(v),Y(Math.sqrt(1-v))])}
+$('#root').innerHTML=`<path d="M44 20V160H344" fill="none" stroke="var(--muted)"/><path d="M${X(.75)} 160V${Y(.5)}H44" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/><path d="${line(P)}" fill="none" stroke="var(--c-coop)" stroke-width="3.5"/><circle cx="${X(.75)}" cy="${Y(.5)}" r="6" fill="var(--c-duo)"/><g font-size="12.5" fill="var(--ink)"><text x="38" y="25" text-anchor="end">100 %</text><text x="38" y="${Y(.5)+4}" text-anchor="end">50 %</text><text x="${X(.75)}" y="177" text-anchor="middle">75 %</text><text x="344" y="177" text-anchor="end">Kippen</text><text x="44" y="177">0</text><text x="194" y="196" text-anchor="middle" fill="var(--muted)">zurückgelegter Weg zum Kipppunkt</text><text x="54" y="14" fill="var(--muted)">Rückstellrate k</text></g>`}
+// Simulation 1
+/*TEXT*/
+const SC=[['tip','Kipppunkt naht','<strong>Beide steigen, und das zu Recht.</strong> Die Mulde wird flacher, das System schwingt weiter aus und hängt länger an jeder Abweichung. Kurz nach dem Ende der Auswertung kippt es.'],
+['noise','Stärkere Stöße','<strong>Die Varianz steigt, die AC1 folgt keinem festen Trend.</strong> Die Mulde ist unverändert, nur die Umgebung ist unruhiger geworden. Wer allein die Varianz ansieht, meldet einen Fehlalarm.'],
+['red','Trägere Stöße','<strong>Beide steigen, obwohl die Mulde nicht flacher wird.</strong> Die Stöße sind gleich stark und halten nur länger an. Größere Ausschläge machen einen Zufallssprung zwar etwas wahrscheinlicher, die Rückstellrate bleibt aber gleich. Aus diesen zwei Kurven allein ist das nicht vom ersten Fall zu unterscheiden. Du brauchst Messungen der Störung selbst oder ein Modell für träges Rauschen.'],
+['meter','Besseres Messgerät','<strong>Die AC1 steigt, die Varianz fällt.</strong> Weniger Messrauschen macht die Reihe glatter. Das gegenläufige Muster verrät den Fehler. Bei Satellitenreihen aus mehreren Sensoren ist das ein bekanntes Problem.'],
+['shock','Einmaliger Stoß','<strong>Kein echtes Vorzeichen, und trotzdem kippt es.</strong> Bis zum Stoß ist die Rückstellrate konstant. Zeigen die Kurven hier einen Trend, ist er Zufall.']];
+/*CODE*/
+$('#sc').innerHTML=SC.map((s,i)=>`<button class="st-btn" aria-pressed="${!i}" data-i="${i}">${s[1]}</button>`).join('');
+let cur=0,seed=11;
+const draw1=()=>{const id=SC[cur][0];let x,tries=0;do{x=scenario(id,seed);const c=x.findIndex(v=>v<0);if(id!='tip'||(c>=END&&c<N-40))break;seed+=17}while(++tries<60);
+ const r=analyse(x),X=t=>34+t/N*318,Y=(v,a,b,t,h)=>t+h-(v-a)/(b-a)*h,ax=(t,h,l,top,bot)=>`<path d="M34 ${t}V${t+h}H352" fill="none" stroke="rgba(255,255,255,.35)"/><text x="38" y="${t-4}" font-size="12.5" font-weight="600" fill="#fff">${l}</text><text x="30" y="${t+9}" font-size="11" text-anchor="end" fill="rgba(255,255,255,.75)">${top}</text><text x="30" y="${t+h}" font-size="11" text-anchor="end" fill="rgba(255,255,255,.75)">${bot}</text>`;
+ const vm=Math.max(...r.V)*1.1,vs=.01;const top=vm>.02?vm:Math.max(vm,.012);
+ const xx=x.filter((_,i)=>i%2==0);
+ $('#lab1').innerHTML=ax(18,98,'Zustand x',2,'−2')+ax(142,66,'Varianz',de(top,3),0)+ax(234,66,'AC1',1,0)
+ +`<path d="${line(xx.map((v,i)=>[X(i*2),Y(Math.max(-2,Math.min(2,v)),-2,2,18,98)]))}" fill="none" stroke="#fff" stroke-width="1.1"/>`
+ +`<path d="${line(r.V.map((v,i)=>[X(r.T[i]),Y(v,0,top,142,66)]))}" fill="none" stroke="#f2b422" stroke-width="2.6"/>`
+ +`<path d="${line(r.A.map((v,i)=>[X(r.T[i]),Y(Math.max(0,v),0,1,234,66)]))}" fill="none" stroke="#7fb0ff" stroke-width="2.6"/>`
+ +`<path d="M${X(END)} 18V300" stroke="#fff" stroke-dasharray="4 4" opacity=".7"/><text x="44" y="200" font-size="12.5" fill="#f2b422">τ = ${de(r.tV)}</text><text x="44" y="292" font-size="12.5" fill="#7fb0ff">τ = ${de(r.tA)}</text><text x="352" y="318" font-size="12" text-anchor="end" fill="rgba(255,255,255,.75)">Zeit</text>`;
+ $('#lab1t').innerHTML=SC[cur][2]};
+$('#sc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(b);cur=+b.dataset.i;draw1()});
+$('#re1').addEventListener('click',()=>{seed+=101;draw1()});draw1();
+// Simulation 2
+const cache={};let len=400;
+const runs=n=>cache[n]??=(()=>{const g=gauss(rngOf(5)),a=[],b=[];for(let i=0;i<400;i++){a.push(tauRun(n,.7,.7,g));b.push(tauRun(n,.7,.2,g))}return[a,b]})();
+const draw2=()=>{const[a,b]=runs(len),th=+$('#th').value,X=v=>20+(v+1)/2*320,B=20,h=q=>{const c=Array(B).fill(0);q.forEach(v=>c[Math.min(B-1,Math.floor((v+1)/2*B))]++);return c},ha=h(a),hb=h(b),mx=Math.max(...ha,...hb,120),Y=v=>180-v/mx*150;
+ const bars=(c,o,f)=>c.map((v,i)=>v?`<rect x="${X(-1+i*2/B)+1+o}" y="${Y(v)}" width="6.6" height="${180-Y(v)}" rx="1.500" fill="${f}"/>`:'').join('');
+ $('#lab2').innerHTML=`<rect x="${X(th)}" y="22" width="${X(1)-X(th)}" height="158" fill="var(--accent)" opacity=".18"/>`+bars(ha,0,'#8896a3')+bars(hb,7.2,'#e0694a')+`<path d="M20 180H340" stroke="var(--muted)"/><path d="M${X(th)} 22V180" stroke="var(--ink)" stroke-width="1.500" stroke-dasharray="4 4"/><g font-size="12.5" fill="var(--ink)"><text x="${X(th)-5}" y="20" text-anchor="end">Alarm ab hier</text><text x="20" y="197">−1</text><text x="180" y="197" text-anchor="middle">0</text><text x="340" y="197" text-anchor="end">+1</text><text x="180" y="214" text-anchor="middle" fill="var(--muted)">Kendalls τ der AC1</text></g>`;
+ const fa=a.filter(v=>v>=th).length/400,hit=b.filter(v=>v>=th).length/400,all=.05*hit+.95*fa;
+ $('#oth').textContent=de(th);$('#r1').textContent=Math.round(fa*100)+' %';$('#r2').textContent=Math.round(hit*100)+' %';$('#r3').textContent=all?Math.round(.05*hit/all*100)+' %':'–'};
+$('#len').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(b);len=+b.dataset.n;draw2()});
+$('#th').addEventListener('input',draw2);draw2();
+/*TEXT*/
+const Q=[
+['Der neue Sensor','In deiner Messreihe steigt die AC1 deutlich, τ = 0,85. Die Varianz fällt im selben Zeitraum. Was vermutest du zuerst?',['Das System verliert Stabilität, die AC1 zählt mehr als die Varianz','Die Messung ist besser geworden','Die Stöße von außen sind stärker geworden'],1,'Sinkt die Rückstellrate, steigen bei gleichbleibenden Stößen beide Größen. Gegenläufige Kurven passen dazu nicht. Weniger Messrauschen senkt die Varianz und hebt die AC1. Prüfe also, wann Sensor, Kalibrierung oder Mittelung gewechselt haben. Ganz ausgeschlossen ist ein Stabilitätsverlust damit nicht: Er könnte sich mit schwächeren Stößen überlagern.'],
+['Zwanzig von zweiundzwanzig','Ein Anbieter wirbt: „Bei 20 von 22 ausgefallenen Anlagen stieg vorher die AC1.“ Welche Angabe fehlt am dringendsten?',['Wie stark sie im Mittel gestiegen ist','Wie lange vor dem Ausfall sie gestiegen ist','Wie oft sie bei Anlagen stieg, die nicht ausgefallen sind'],2,'Die Zahl sagt, wie oft einem Ausfall ein Anstieg vorausging. Du willst wissen, wie oft auf einen Anstieg ein Ausfall folgt. Das sind zwei verschiedene Wahrscheinlichkeiten. Steigt die AC1 bei gesunden Anlagen etwa ebenso oft, ist sie wertlos. Vorlauf und Stärke werden erst interessant, wenn diese Frage geklärt ist.'],
+['Der Regler hält alles ruhig','Ein Prozess wird proportional geregelt: d<i>x</i>/d<i>t</i> = <i>a</i> <i>x</i> + <i>u</i> mit <i>u</i> = −<i>K</i> <i>x</i>. Du bestimmst aus den Schwankungen von <i>x</i> die Rückstellrate, sie ist fast konstant. Ist die Anlage selbst stabil geblieben?',['Ja, eine konstante Rückstellrate heißt konstante Stabilität','Das zeigt die Zahl allein nicht, ich muss den Beitrag des Reglers abziehen','Nein, Regelung täuscht immer Stabilität vor'],1,'Gemessen wird der geschlossene Kreis: <i>k</i> = <i>K</i> − <i>a</i>. Bei großem <i>K</i> fällt kaum auf, wenn <i>a</i> von leicht negativ auf leicht positiv wandert, die ungeregelte Anlage also instabil wird. Kennst du <i>K</i>, kannst du <i>a</i> = <i>K</i> − <i>k</i> zurückrechnen, allerdings mit dem Schätzfehler von <i>k</i>. Dasselbe gilt überall, wo jemand gegensteuert. Dieser Transfer ist unsere eigene Überlegung aus dem linearen Modell, nicht aus den Quellen.']];
+/*CODE*/
+$('#quiz').innerHTML=Q.map((q,k)=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]}</p><div class="col">${q[2].map((o,j)=>`<button class="st-btn" aria-pressed="false" data-q="${k}" data-j="${j}">${o}</button>`).join('')}</div><div id="a${k}" aria-live="polite"></div></div>`).join('');
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(b);const q=Q[b.dataset.q],ok=+b.dataset.j===q[3];$('#a'+b.dataset.q).innerHTML=`<div class="ans"><b>${ok?'Genau':'Eher nicht. Besser: '+q[2][q[3]]}</b><p>${q[4]}</p></div>`});
+
+}
+</script>
+</body></html>

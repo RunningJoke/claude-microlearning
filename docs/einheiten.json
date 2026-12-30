@@ -1,5 +1,16 @@
 [
  {
+  "datum": "2026-12-30",
+  "titel": "Kündigt sich ein Kipppunkt an?",
+  "leitfrage": "Woran erkennt man, dass ein See, ein Bestand oder eine Strömung an Stabilität verliert, bevor es kippt? Mit zwei Simulationen und einem Vorgehen gegen Fehlalarme.",
+  "gebiet": "Dynamische Systeme",
+  "farbe": "c-coop",
+  "format": "Interaktiv",
+  "dauer": "18 min",
+  "datei": "einheiten/2026-12-30-kipppunkte/",
+  "bild": "einheiten/2026-12-30-kipppunkte/vorschau.png"
+ },
+ {
   "datum": "2026-12-28",
   "titel": "Wann Kontrollieren in die Irre führt",
   "leitfrage": "Wann macht das Herausrechnen einer Variable ein Ergebnis erst falsch? Mit Kausaldiagrammen, zwei Simulationen und einer Regel für die eigene Auswertung.",
